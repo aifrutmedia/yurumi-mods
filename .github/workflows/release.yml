@@ -1,0 +1,32 @@
+name: Publish mods
+
+on:
+  push:
+    paths: ['mods/**', '.github/workflows/release.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create a release for every jar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          declare -A TITLE=( [carissa]="Carissa" [ceris]="Matriarch Ceris" )
+          declare -A NOTE=( [carissa]="Вампирша-компаньон — мод для Forge 1.20.1. Кинь .jar в папку mods." [ceris]="Королева Энда — мод-компаньон для Forge 1.20.1. Кинь .jar в папку mods." )
+          for jar in mods/*.jar; do
+            file=$(basename "$jar" .jar)
+            id=${file%-*}
+            ver=${file##*-}
+            tag="$id-$ver"
+            if gh release view "$tag" >/dev/null 2>&1; then
+              gh release upload "$tag" "$jar" --clobber
+            else
+              gh release create "$tag" "$jar" --title "${TITLE[$id]:-$id} $ver" --notes "${NOTE[$id]:-Forge 1.20.1}"
+            fi
+          done
