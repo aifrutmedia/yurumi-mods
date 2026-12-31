@@ -1,12 +1,7 @@
 name: Yurumi Cut test
-on:
-  push:
-    branches: [cut-test]
-permissions:
-  contents: read
+on: workflow_dispatch
 jobs:
-  live:
+  none:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
     steps:
-      - run: for f in "" news.json os.json; do curl -sf "https://yurumi.pages.dev/$f" | base64 -w 4000 | sed "s/^/GOT ${f:-index.html} /"; echo; done
+      - run: echo
