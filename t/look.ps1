@@ -6,7 +6,7 @@ $script:n=0; $f.Add_Paint({ param($s,$e) $script:n=($script:n+4)%40; $e.Graphics
 $t=New-Object Windows.Forms.Timer; $t.Interval=60; $t.Add_Tick({ $f.Invalidate() }); $t.Start(); [Windows.Forms.Application]::Run($f)
 '@ | Set-Content form.ps1
 Start-Process powershell -ArgumentList '-ExecutionPolicy','Bypass','-File',"$pwd\form.ps1"; Start-Sleep 5
-$env:YURUMI_CUT_DEBUG='1'; $env:YURUMI_CUT_ARGS='--remote-debugging-port=9333 --remote-allow-origins=* --enable-unsafe-swiftshader --use-fake-ui-for-media-stream --auto-select-desktop-capture-source=YurumiModelTest'
-Start-Process t\new.exe -ArgumentList '--install'; Start-Sleep 12
+$env:YURUMI_CUT_DEBUG='1'; $env:YURUMI_CUT_ARGS='--remote-debugging-port=9333 --remote-allow-origins=* --enable-unsafe-swiftshader --auto-select-desktop-capture-source=YurumiModelTest'
+shot 'form'; Start-Process t\new.exe -ArgumentList '--install'; Start-Sleep 12
 node t\key.js; shot 'key'
 exit 0
