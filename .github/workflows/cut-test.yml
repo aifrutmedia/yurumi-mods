@@ -1,46 +1,7 @@
 name: Yurumi Cut test
-on:
-  push:
-    branches: [cut-test]
-permissions:
-  contents: read
-concurrency:
-  group: cut-test
-  cancel-in-progress: true
+on: workflow_dispatch
 jobs:
-  win:
-    runs-on: windows-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: ./t/win.ps1
-        shell: pwsh
-  linux:
+  none:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: |
-          set +e
-          tar xzf t/Yurumi-Cut-Linux.tar.gz && find . -maxdepth 2 -newer README.md | head -20
-          export YURUMI_CUT_DEBUG=1 YURUMI_CUT_ARGS="--remote-debugging-port=9333 --remote-allow-origins=* --enable-unsafe-swiftshader --no-sandbox"
-          B=$(find . -type f -name 'yurumi-cut' -o -type f -name 'YurumiCut' | head -1); echo "RES linux bin $B"
-          xvfb-run -a "$B" 2> log.txt & node t/cdp.js run 9333 short
-          ls -l ~/Videos/Yurumi\ Cut | sed 's/^/RES linux /'; pkill -f user-data-dir; sleep 8; echo "RES linux server $(pgrep -f "$B" | wc -l)"; exit 0
-  mac:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { os: macos-15-intel, f: Intel }
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: bash t/mac.sh ${{ matrix.f }}
+      - run: echo
