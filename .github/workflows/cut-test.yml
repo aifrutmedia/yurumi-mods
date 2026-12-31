@@ -5,39 +5,47 @@ on:
 permissions:
   contents: read
 jobs:
-  run:
-    runs-on: windows-latest
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, f: M1 }
+          - { os: macos-15-intel, f: Intel }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          say() { echo "RES ${{ matrix.f }} $*"; }
+          say "$(sw_vers -productVersion) $(uname -m)"
+          mkdir x && ditto -xk t/Yurumi-Cut-macOS-${{ matrix.f }}.zip x && cp -R "x/Yurumi Cut.app" /Applications/
+          A="/Applications/Yurumi Cut.app"
+          codesign --verify --deep --strict -vv "$A" 2>&1 | while read l; do say "sign: $l"; done
+          codesign -dv "$A" 2>&1 | grep -E "Identifier|flags|Sealed" | while read l; do say "$l"; done
+          sips -g pixelWidth "$A/Contents/Resources/icon.icns" | tail -1
+          open "$A"; sleep 35
+          say "ping $(curl -s http://127.0.0.1:47321/ping)"
+          say "page connections $(lsof -nP -iTCP:47321 -sTCP:ESTABLISHED | grep -vc YurumiCut)"
+          say "chrome $(pgrep -f 'Google Chrome.*user-data-dir.*YurumiCut' | wc -l)"
+          pkill -f 'type=renderer.*YurumiCut' ; osascript -e 'tell application "Google Chrome" to close windows' >/dev/null 2>&1 & sleep 5
+          pkill -f 'Google Chrome Helper.*YurumiCut' || true; sleep 25
+          say "server left $(pgrep -x YurumiCut | wc -l) chrome left $(pgrep -f 'user-data-dir.*YurumiCut' | wc -l)"
+          exit 0
+  linux:
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - shell: pwsh
-        run: |
-          (Invoke-WebRequest https://yurumi.pages.dev/cut.json).Content
-          New-Item -ItemType Directory site | Out-Null
-          $w = Invoke-WebRequest https://yurumi.pages.dev/files/Yurumi-Cut-Windows.exe -OutFile site\Yurumi-Cut-Windows.exe -PassThru
-          "type $($w.StatusCode) $($w.Headers['Content-Type'])"
-          "same file " + ((Get-FileHash site\Yurumi-Cut-Windows.exe).Hash -eq (Get-FileHash Yurumi-Cut-Windows.exe).Hash)
-          $f = (Resolve-Path site\Yurumi-Cut-Windows.exe).Path
-          (Get-Item $f).VersionInfo | Format-List FileDescription, FileVersion, ProductName
-          Add-Type -AssemblyName System.Drawing, System.Windows.Forms
-          $i = [System.Drawing.Icon]::ExtractAssociatedIcon($f); $i.ToBitmap().Save("$pwd\icon.png")
-          $p = Start-Process $f -PassThru
-          Start-Sleep 25
-          "alive $(-not $p.HasExited)"
-          "update " + (Invoke-WebRequest http://127.0.0.1:47321/update).Content
-          "ping " + (Invoke-WebRequest http://127.0.0.1:47321/ping).Content
-          Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'YurumiCut' -and $_.CommandLine -notmatch '--type=' } | ForEach-Object { $_.CommandLine }
-          Get-Process | Where-Object MainWindowTitle | ForEach-Object { "window: $($_.ProcessName) | $($_.MainWindowTitle)" }
-          $b = [System.Windows.Forms.SystemInformation]::VirtualScreen; $m = New-Object System.Drawing.Bitmap $b.Width, $b.Height; $g = [System.Drawing.Graphics]::FromImage($m); $g.CopyFromScreen(0, 0, 0, 0, $m.Size); $m.Save("$pwd\one.png")
-          Start-Process $f; Start-Sleep 6
-          "processes " + @(Get-Process Yurumi-Cut-Windows).Count
-          Get-Process chrome, msedge -ErrorAction SilentlyContinue | Where-Object MainWindowTitle | ForEach-Object { $_.CloseMainWindow() | Out-Null }
-          Start-Sleep 5
-          Get-Process chrome, msedge -ErrorAction SilentlyContinue | Where-Object MainWindowTitle | ForEach-Object { $_.CloseMainWindow() | Out-Null }
-          Start-Sleep 30
-          "closed itself " + $p.HasExited
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: shots
-          path: "*.png"
+      - run: |
+          say() { echo "RES Linux $*"; }
+          mkdir x && tar xzf t/Yurumi-Cut-Linux.tar.gz -C x && ls -l "x/Yurumi Cut"
+          "x/Yurumi Cut/install.sh"; desktop-file-validate ~/.local/share/applications/yurumi-cut.desktop 2>&1 | head -3 || true
+          grep Exec ~/.local/share/applications/yurumi-cut.desktop
+          Xvfb :9 -screen 0 1440x900x24 & sleep 2; export DISPLAY=:9
+          ~/.local/share/yurumi-cut/app/yurumi-cut & P=$!; sleep 25
+          say "ping $(curl -s http://127.0.0.1:47321/ping)"
+          say "page connections $(ss -tnH state established dport = :47321 | wc -l)"
+          say "chrome $(pgrep -f 'user-data-dir.*yurumi-cut' | wc -l)"
+          pkill -f 'user-data-dir.*yurumi-cut'; sleep 12
+          kill -0 $P 2>/dev/null && say "server left 1" || say "server left 0"
