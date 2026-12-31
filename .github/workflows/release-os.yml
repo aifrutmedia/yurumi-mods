@@ -1,0 +1,14 @@
+name: Release Yurumi OS
+on:
+  push:
+    branches: [os-release]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create os-1.0-beta1 Yurumi-OS-Windows.exe --target main --prerelease --title "Yurumi OS 1.0 beta 1" --notes-file notes.md
