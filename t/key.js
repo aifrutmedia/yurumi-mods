@@ -8,7 +8,8 @@ const mode='key', port='9333', fs = require('fs'), say = (...a) => console.log('
   const until = async (e, s) => { for (let i = 0; i < s * 2; i++) { if (await ev(`return !!(${e})`) === true) return true; await wait(500); } return false; };
   await cmd('Runtime.enable'); await cmd('Page.enable'); const ok = await until('document.body&&document.body.dataset.ready', 90); say(mode, 'ready', ok, t.url);
   if (!ok) { say(await ev('return document.body.innerText.slice(0,300)')); process.exit(1); }
-  await ev(`closeModal();document.querySelector('#start').hidden=true;setWs('studio')`); await wait(800);
+  setTimeout(() => { say('WATCHDOG'); process.exit(0); }, 100000); await ev(`closeModal();document.querySelector('#start').hidden=true;setWs('studio')`); await wait(800);
+  if (process.argv[2] === 'pick') { ev(`Studio.addScreen('app')`); await wait(6000); process.exit(0); }
   const race = e => Promise.race([ev(e), wait(20000).then(() => 'TIMEOUT')]), st = `return JSON.stringify([...Studio.St.src.values()].filter(s=>s.kind==='screen').map(s=>[s.name,s.w,s.h]))+' ch '+Studio.St.ch.map(c=>c.name).join()+' '+[...document.querySelectorAll('#toast div')].map(x=>x.textContent).join(' / ')`;
   say('app', await race(`await Studio.addScreen('app');` + st)); if (await ev('return Studio.St.src.size') < 5) say('app2', await race(`await Studio.addScreen('app');` + st));
   say('model', await race(`await Studio.addScreen('model');` + st)); await wait(1500);
