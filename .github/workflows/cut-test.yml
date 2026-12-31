@@ -1,9 +1,16 @@
 name: Yurumi Cut test
-on: workflow_dispatch
+on:
+  push:
+    branches: [cut-test]
 permissions:
   contents: read
 jobs:
   win:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
+    timeout-minutes: 15
     steps:
-      - run: echo ok
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: ./t/look.ps1
+        shell: pwsh
