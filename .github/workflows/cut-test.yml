@@ -5,14 +5,20 @@ on:
 permissions:
   contents: read
 jobs:
-  live:
+  win:
     runs-on: windows-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - shell: pwsh
-        run: |
-          foreach ($f in 'Windows.exe','macOS-M1.zip','macOS-Intel.zip','Linux.tar.gz') { curl.exe -sfL "https://yurumi.pages.dev/files/Yurumi-Cut-$f" -o "d-$f"; "RES $f " + (Get-FileHash "d-$f").Hash.Substring(0,32).ToLower() }
-          "RES feed " + (curl.exe -s https://yurumi.pages.dev/cut.json)
-          Start-Process .\d-Windows.exe -ArgumentList '--install'; Start-Sleep 25
-          Get-Process | ?{$_.MainWindowTitle -match 'Yurumi'} | %{ "RES window $($_.MainWindowTitle) of $($_.Name)" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: ./t/win.ps1
+        shell: pwsh
+  mac:
+    runs-on: macos-15-intel
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: bash t/mac.sh Intel
