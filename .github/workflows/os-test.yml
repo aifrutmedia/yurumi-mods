@@ -1,0 +1,27 @@
+name: Yurumi OS test
+on:
+  push:
+    branches: [os-test]
+permissions:
+  contents: write
+jobs:
+  win:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir out -Force | Out-Null
+          powershell -NoProfile -ExecutionPolicy Bypass -File win.ps1 *>&1 | Out-File out\console.txt -Encoding utf8
+          exit 0
+        shell: pwsh
+      - if: always()
+        shell: bash
+        run: |
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git checkout --orphan result; git rm -rfq --cached .; touch out/ok; git add -f out; git commit -qm "result ${{ github.sha }}"
+          git push -f origin HEAD:os-test-result
