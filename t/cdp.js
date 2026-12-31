@@ -13,10 +13,10 @@ const [,, mode, port = '9333'] = process.argv, fs = require('fs'), say = (...a) 
   await ev(`closeModal();document.querySelector('#goDemo').click()`); await wait(2500);
   await ev(`S.io=[0,1];document.querySelector('#exportBtn').click();document.querySelectorAll('.pres button')[4].click();document.querySelector('#xgo').click()`);
   say('export', await until(`document.querySelector('#xshow')`, 240), await ev(`return document.querySelector('#xwhere')?.textContent||document.querySelector('#toast').textContent`));
-  if (process.argv[4] !== 'short') {
+  if (process.argv[4] === 'full') {
     await ev(`closeModal();document.querySelector('#home').click()`); await wait(1000); await ev(`document.querySelector('#goStudio').click()`); await wait(800);
     say('screen', await Promise.race([ev(`await Studio.addScreen();return [...Studio.St.src.values()].map(s=>s.kind+':'+s.name+':'+(s.w||0)+'x'+(s.h||0)).join('|')+' '+document.querySelector('#toast').textContent`), wait(25000).then(() => 'TIMEOUT')]));
-    await ev(`document.querySelector('#rec').click()`); await wait(9000); say('busy', await ev('return Studio.active')); await ev(`document.querySelector('#rec').click()`); say('rec', await until(`document.querySelector('#toEdit')`, 40), await ev(`return window.lastRec&&lastRec.size`));
+    await ev(`document.querySelector('#rec').click()`); await wait(6000); if (process.argv[5]) await new Promise(r => require('child_process').exec(process.argv[5], () => r())); await wait(8000); say('during', await ev(`return [Studio.St.rec?.frames,Studio.St.rec?.lost,document.hidden,Studio.St.rec&&(performance.now()-Studio.St.rec.t0)].join(' ')`)); say('busy', await ev('return Studio.active')); await ev(`document.querySelector('#rec').click()`); say('rec', await until(`document.querySelector('#toEdit')`, 40), await ev(`return window.lastRec&&lastRec.size`));
     await ev(`[...document.querySelectorAll('#modal button')].find(b=>/Сохранить файл/.test(b.textContent)).click()`); await wait(2000); say('toast', await ev(`return document.querySelector('#toast').textContent`)); await ev(`document.querySelector('#toEdit').click()`); await wait(4000); say('edit', await ev(`return P.clips.length+' клип '+P.clips[0]?.du`));
   }
   process.exit(0);

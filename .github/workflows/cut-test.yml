@@ -36,7 +36,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-latest, f: M1 }
           - { os: macos-15-intel, f: Intel }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15

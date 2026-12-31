@@ -10,7 +10,7 @@ node t\cdp.js seed 9222; Start-Sleep 3; Get-Process chrome,old -EA 0 | Stop-Proc
 say "old profile $(Test-Path "$d\profile\Default\IndexedDB") $(procs)"
 $env:YURUMI_CUT_DEBUG='1'; $env:YURUMI_CUT_ARGS='--remote-debugging-port=9333 --remote-allow-origins=* --enable-unsafe-swiftshader --use-fake-ui-for-media-stream --auto-select-desktop-capture-source=Screen'
 Start-Process t\new.exe -ArgumentList '--install'
-node t\cdp.js run 9333
+node t\cdp.js run 9333 full 'pwsh -File t\min.ps1'
 shot 'edit'
 Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'" | select -First 1 | %{ say "cmd $($_.CommandLine)" }
 say "ports $((Get-NetTCPConnection -State Listen | ?{$_.LocalPort -in 9333,9222,47321} | %{"$($_.LocalAddress):$($_.LocalPort)"}) -join ' ')"
