@@ -4,7 +4,33 @@ on:
     branches: [cut-test]
 permissions:
   contents: read
+concurrency:
+  group: cut-test
+  cancel-in-progress: true
 jobs:
+  win:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: ./t/win.ps1
+        shell: pwsh
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          set +e
+          tar xzf t/Yurumi-Cut-Linux.tar.gz && find . -maxdepth 2 -newer README.md | head -20
+          export YURUMI_CUT_DEBUG=1 YURUMI_CUT_ARGS="--remote-debugging-port=9333 --remote-allow-origins=* --enable-unsafe-swiftshader --no-sandbox"
+          B=$(find . -type f -name 'yurumi-cut' -o -type f -name 'YurumiCut' | head -1); echo "RES linux bin $B"
+          xvfb-run -a "$B" 2> log.txt & node t/cdp.js run 9333 short
+          ls -l ~/Videos/Yurumi\ Cut | sed 's/^/RES linux /'; pkill -f user-data-dir; sleep 8; echo "RES linux server $(pgrep -f "$B" | wc -l)"; exit 0
   mac:
     strategy:
       fail-fast: false
@@ -16,25 +42,6 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          set +e
-          say() { echo "RES ${{ matrix.f }} $*"; }
-          say "$(sw_vers -productVersion) $(uname -m)"
-          mkdir x && ditto -xk t/Yurumi-Cut-macOS-${{ matrix.f }}.zip x && cp -R "x/Yurumi Cut.app" /Applications/
-          A="/Applications/Yurumi Cut.app"
-          codesign --verify --deep --strict -vv "$A" 2>&1 | while read l; do say "sign: $l"; done
-          codesign -dv "$A" 2>&1 | grep -E "Identifier|flags|Sealed" | while read l; do say "$l"; done
-          sips -g pixelWidth "$A/Contents/Resources/icon.icns" | tail -1
-          B="$A/Contents/MacOS/YurumiCut"
-          up() { for i in $(seq 1 $1); do n=$(lsof -nP -iTCP:47321 -sTCP:ESTABLISHED | grep -c '>127.0.0.1:47321'); [ "$n" -gt 0 ] && { echo "linked after ${i}x2s"; return; }; sleep 2; done; echo "never linked"; }
-          sudo xattr -dr com.apple.quarantine "/Applications/Google Chrome.app"
-          open "$A"; sleep 1; say "open: $(up 45)"; sleep 10
-          say "helpers $(pgrep -f 'Google Chrome Helper.*YurumiCut' | wc -l) server $(pgrep -x YurumiCut | wc -l)"
-          pkill -f 'type=renderer.*YurumiCut'; pkill -f 'MacOS/Google Chrome .*YurumiCut'; sleep 14
-          say "chrome quit: server $(pgrep -x YurumiCut | wc -l)"
-          YURUMI_CUT_DEBUG=1 "$B" 2> log.txt & sleep 25
-          say "requests $(sort log.txt | uniq -c | tr -s ' \n' ' ')"
-          pkill -f 'type=renderer.*YurumiCut'; sleep 12
-          say "window gone: server $(pgrep -x YurumiCut | wc -l) chrome $(pgrep -f 'user-data-dir.*YurumiCut' | wc -l)"
-          xattr -w com.apple.quarantine "0081;00000000;Chrome;" "$A"; say "gatekeeper: $(spctl -a -vv "$A" 2>&1 | tr '\n' ' ')"
-          exit 0
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: bash t/mac.sh ${{ matrix.f }}
