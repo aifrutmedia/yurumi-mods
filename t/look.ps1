@@ -1,5 +1,10 @@
-function shot($n){ Add-Type -AssemblyName System.Windows.Forms,System.Drawing; $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $i=New-Object Drawing.Bitmap $b.Width,$b.Height; $g=[Drawing.Graphics]::FromImage($i); $g.CopyFromScreen(0,0,0,0,$i.Size); $c=[Drawing.Imaging.ImageCodecInfo]::GetImageEncoders()|?{$_.MimeType -eq 'image/jpeg'}; $p=New-Object Drawing.Imaging.EncoderParameters 1; $p.Param[0]=New-Object Drawing.Imaging.EncoderParameter ([Drawing.Imaging.Encoder]::Quality),([long]75); $i.Save("$pwd\$n.jpg",$c,$p); $s=[Convert]::ToBase64String([IO.File]::ReadAllBytes("$pwd\$n.jpg")); for($k=0;$k -lt $s.Length;$k+=4000){ Write-Host ("IMG $n "+$s.Substring($k,[Math]::Min(4000,$s.Length-$k))) } }
-$env:YURUMI_CUT_DEBUG='1'; $env:YURUMI_CUT_ARGS='--remote-debugging-port=9333 --remote-allow-origins=* --enable-unsafe-swiftshader --use-fake-ui-for-media-stream --auto-select-desktop-capture-source=Screen'
-Start-Process t\new.exe -ArgumentList '--install'; Start-Sleep 14; shot 'home'
-node t\cdp.js run 9333 full; shot 'edit'
+function say($m){ Write-Host "RES live $m" }
+function ver(){ try { (Invoke-RestMethod http://127.0.0.1:47321/update).version } catch { 'off' } }
+$env:YURUMI_CUT_DEBUG='1'; $env:YURUMI_CUT_ARGS='--remote-debugging-port=9333 --remote-allow-origins=* --enable-unsafe-swiftshader'
+$exe="$env:LOCALAPPDATA\Programs\Yurumi Cut\Yurumi Cut.exe"
+Start-Process t\prev.exe -ArgumentList '--install'; Start-Sleep 8; say "before $(ver)"
+node t\upd.js; Start-Sleep 14
+say "after $(ver) same file $((Get-FileHash $exe).Hash.ToLower().Substring(0,16))"
+$j=Invoke-RestMethod https://yurumi.pages.dev/cut.json; say "site $($j.version) $($j.hash.win.Substring(0,16))"
+foreach($k in @(@('macarm','Yurumi-Cut-macOS-M1.zip'),@('mac','Yurumi-Cut-macOS-Intel.zip'),@('linux','Yurumi-Cut-Linux.tar.gz'))){ curl.exe -sfL "https://yurumi.pages.dev/files/$($k[1])" -o x; say "$($k[1]) $((Get-FileHash x).Hash.ToLower() -eq $j.hash.($k[0]))" }
 exit 0
