@@ -1,0 +1,43 @@
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/site.yml', '.github/scripts/build_site.py']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_ACCOUNT_ID: f7894fc92838ca5fcdbe097506bae76a
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - name: Check the key
+        id: key
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then echo "ok=yes" >> "$GITHUB_OUTPUT"; else echo "::warning::CLOUDFLARE_API_TOKEN secret is not set, site was not published"; fi
+      - uses: actions/checkout@v4
+        if: steps.key.outputs.ok == 'yes'
+      - name: Collect programs
+        if: steps.key.outputs.ok == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/build_site.py
+      - name: Publish
+        if: steps.key.outputs.ok == 'yes'
+        run: npx --yes wrangler@4 pages deploy site --project-name yurumi --branch main --commit-dirty=true
+      - name: Check the live site
+        if: steps.key.outputs.ok == 'yes'
+        run: |
+          sleep 20
+          for n in cut clicker; do curl -fsS "https://yurumi.pages.dev/$n.json" | cmp - "site/$n.json"; done
+          for f in site/files/*; do curl -fsS "https://yurumi.pages.dev/files/$(basename "$f")" | cmp - "$f"; done
+          echo "site ok"

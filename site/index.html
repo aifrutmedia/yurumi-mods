@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yurumi</title>
+<meta name="claude:search" content="Сайт-визитка проекта Yurumi в японском стиле: большое красное солнце, холмы, волны и падающие лепестки сакуры. Собраны все соцсети проекта и карточки проектов с кнопками скачивания для Windows, macOS и Linux; у каждого продукта своё окно с описанием и новостями. Похоже на link-in-bio страницу или лендинг в аниме-эстетике.">
+<meta name="description" content="Yurumi — программа для записи и монтажа, эмулятор, лаунчер, браузер, автокликер, своя система и комьюнити. Скачать проекты и все соцсети в одном месте.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&text=%E3%82%86%E3%82%8B%E3%81%BF%E5%89%A3%E5%A4%9C%E6%A1%9C%E6%9C%88%E8%A9%B1%E6%98%A0%E8%B8%8A%E9%85%8D%E5%86%99%E4%BF%A1%E5%BA%AB%E7%B4%85%E9%81%8A%E6%8A%BC%E9%96%B2%E9%AF%96%E7%B9%8B%E9%B3%A5%E5%B1%85%E5%85%A5%E9%A0%85%E7%9B%AE&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#12060e;--bg2:#1d0c0f;--ink:#f7e9ef;--mute:#c9a9b9;--red:#e8213f;--vio:#9a46e0;--line:rgba(247,233,239,.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Cormorant,Georgia,serif;line-height:1.05;margin:0}
+.jp{font-family:"Yuji Syuku",serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:rgba(18,6,14,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px}
+.logo img{width:36px;height:36px;border-radius:10px;display:block}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-weight:600;font-size:15px}
+nav ul a{text-decoration:none;color:var(--mute)}
+nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
+@media(max-width:560px){nav ul{gap:14px;font-size:14px}.logo{font-size:0}}
+</style>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="img/avatar.webp" alt="" width="36" height="36">Yurumi</a>
+    <ul>
+      <li><a href="#projects">Скачать</a></li>
+      <li><a href="#mods">Моды</a></li>
+      <li><a href="#socials">Соцсети</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+.hero{position:relative;overflow:hidden;min-height:min(88vh,760px);display:grid;align-items:center;background:radial-gradient(120% 90% at 70% 30%,#3a0f2c 0%,#1d0c0f 45%,var(--bg) 80%)}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:64px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px}}
+.slider{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px var(--line)}
+.track::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;min-width:0;scroll-snap-align:start;aspect-ratio:16/9;overflow:hidden;background:#1d0c0f;display:block}
+.slide .bg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(18px) brightness(.6)}
+.slide .fg{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.sctl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px}
+.sctl button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-size:18px;cursor:pointer}
+.sctl button:hover{border-color:var(--red)}
+.sctl button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.dots{display:flex;gap:8px}
+.dots i{width:9px;height:9px;border-radius:9px;background:var(--line);transition:width .25s,background .25s}
+.dots i.on{width:26px;background:var(--red)}
+.hero h1{font-size:clamp(56px,11vw,128px);font-weight:700;letter-spacing:.02em}
+.hero h1 span{color:var(--red)}
+.hero p{max-width:30ch;font-size:clamp(17px,2.2vw,20px);color:var(--mute);margin:18px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:800;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn.main{background:var(--red);color:#fff;box-shadow:0 8px 30px rgba(232,33,63,.45)}
+.btn.ghost{border:1.5px solid var(--line);background:rgba(255,255,255,.04)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.card:focus-visible,.dl:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#petals{position:absolute;inset:0;pointer-events:none;z-index:1}
+.petal{position:absolute;top:-30px;width:14px;height:11px;background:linear-gradient(135deg,#ffd3cd,#f0808a);border-radius:12px 0 12px 0;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(720deg)}}
+</style>
+<header class="hero" id="top">
+  <svg class="scene" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="glow"><stop offset="0" stop-color="#e8213f" stop-opacity=".5"/><stop offset="1" stop-color="#e8213f" stop-opacity="0"/></radialGradient>
+      <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8213f" stop-opacity="0"/><stop offset=".6" stop-color="#e8213f" stop-opacity=".28"/><stop offset="1" stop-color="#e8213f" stop-opacity="0"/></linearGradient>
+      <pattern id="wave" width="72" height="36" patternUnits="userSpaceOnUse"><g fill="none" stroke="#e8213f" stroke-opacity=".4" stroke-width="1.500"><path d="M0 36a36 36 0 0 1 72 0M12 36a24 24 0 0 1 48 0M24 36a12 12 0 0 1 24 0M-36 18a36 36 0 0 1 72 0M-24 18a24 24 0 0 1 48 0M36 18a36 36 0 0 1 72 0M48 18a24 24 0 0 1 48 0"/></g></pattern>
+    </defs>
+    <circle cx="960" cy="330" r="560" fill="url(#glow)"/>
+    <circle cx="960" cy="330" r="290" fill="#e8213f"/>
+    <path d="M0 600C160 540 300 590 470 560S760 500 960 560 1260 540 1440 580V800H0Z" fill="#4a0f18"/>
+    <rect y="520" width="1440" height="180" fill="url(#mist)"/>
+    <path d="M0 680C220 630 420 690 660 664S1120 620 1440 676V800H0Z" fill="#230a0e"/>
+    <rect y="712" width="1440" height="88" fill="#120709"/>
+    <rect y="712" width="1440" height="88" fill="url(#wave)"/>
+  </svg>
+  <div id="petals"></div>
+  <div class="wrap">
+    <div>
+    <h1>Yuru<span>mi</span></h1>
+    <p>Запись и монтаж видео, лаунчер, браузер, эмулятор и комьюнити. Всё в одном месте.</p>
+    <div class="btns">
+      <a class="btn main" href="#projects">Скачать проекты</a>
+      <a class="btn ghost" href="https://discord.gg/MbtQrDw8qd" target="_blank" rel="noopener">Зайти в Discord</a>
+    </div>
+    </div>
+    <div class="slider" aria-label="Проекты Yurumi">
+      <div class="track" id="track">
+        <a class="slide" href="#p-cut"><img class="bg" src="img/cut.webp" alt="" aria-hidden="true"><img class="fg" src="img/cut.webp" alt="Yurumi Cut: запись, эфир и монтаж в одной программе"></a>
+        <a class="slide" href="#p-emulator"><img class="bg" src="img/emulator.svg" alt="" aria-hidden="true"><img class="fg" src="img/emulator.svg" alt="Yurumi Emulator — Android-игры на ПК"></a>
+        <a class="slide" href="#p-os"><img class="bg" src="img/os.webp" alt="" aria-hidden="true"><img class="fg" src="img/os.webp" alt="Yurumi OS — свой рабочий стол в японском стиле"></a>
+        <a class="slide" href="#p-vizual"><img class="bg" src="img/vizual.webp" alt="" aria-hidden="true"><img class="fg" src="img/vizual.webp" alt="Yurumi Vizual — японский лаунчер Minecraft"></a>
+        <a class="slide" href="#p-browser"><img class="bg" src="img/browser.webp" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="img/browser.webp" alt="Yurumi Browser — японский браузер" loading="lazy"></a>
+        <a class="slide" href="#p-clicker"><img class="bg" src="img/clicker.webp" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="img/clicker.webp" alt="Yurumi Auto Clicker" loading="lazy"></a>
+      </div>
+      <div class="sctl">
+        <button type="button" id="prev" aria-label="Предыдущий баннер">‹</button>
+        <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+        <button type="button" id="next" aria-label="Следующий баннер">›</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+section{padding:72px 0}
+.head{display:flex;align-items:baseline;gap:16px;margin-bottom:32px;flex-wrap:wrap}
+.head h2{font-size:clamp(36px,5vw,52px)}
+.head .hav{width:48px;height:48px;border-radius:13px;align-self:center;box-shadow:0 0 0 2px rgba(232,33,63,.55),0 6px 20px rgba(232,33,63,.35)}
+.head p{flex-basis:100%;margin:4px 0 0;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.card{position:relative;display:flex;align-items:center;gap:16px;padding:18px;border-radius:18px;background:var(--bg2);border:1px solid var(--line);text-decoration:none;overflow:hidden;transition:transform .2s,border-color .2s,background .2s}
+.card::after{content:"";position:absolute;inset:auto -40px -60px auto;width:140px;height:140px;border-radius:50%;background:var(--c);opacity:.14;transition:opacity .2s}
+a.card:hover{transform:translateY(-3px);border-color:var(--c)}
+a.card:hover::after{opacity:.3}
+.card i{position:relative;z-index:1;flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:var(--g,var(--c));color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.card i svg{width:32px;height:32px;fill:currentColor}
+.card .wm{position:absolute;right:14px;bottom:-14px;font:normal 72px/1 "Yuji Syuku",serif;color:var(--c);opacity:.16;pointer-events:none}
+.card div,.card em{position:relative;z-index:1}
+.card h3{font-family:Manrope,sans-serif;font-size:18px;font-weight:800}
+.card span{display:block;font-size:14px;color:var(--mute)}
+.card.soon{opacity:.55}
+.card.soon i{filter:grayscale(.4)}
+.card em{margin-left:auto;font-style:normal;font-size:20px;color:var(--mute)}
+</style>
+
+<style>
+#projects{background:linear-gradient(180deg,var(--bg) 0%,#1a0716 100%);border-top:1px solid var(--line)}
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.pj{display:flex;flex-direction:column;gap:12px;padding:0 22px 22px;border-radius:22px;background:var(--bg2);border:1px solid var(--line);border-top:4px solid var(--c);overflow:hidden}
+.cover{position:relative;display:block;margin:0 -22px 6px;aspect-ratio:16/9;overflow:hidden;background:#1d0c0f;border-bottom:1px solid var(--line)}
+.cover .bg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(16px) brightness(.55)}
+.cover .fg{position:relative;width:100%;height:100%;object-fit:contain;display:block;transition:transform .4s}
+.pj:hover .cover .fg{transform:scale(1.03)}
+.cover .ver{position:absolute;top:10px;right:10px;background:rgba(18,6,14,.78);backdrop-filter:blur(6px)}
+.cover.art{display:grid;place-items:center;background:radial-gradient(80% 90% at 70% 30%,#4a1d6e,#1d0c0f 70%)}
+.cover.art b{font:normal 120px/1 "Yuji Syuku",serif;color:var(--c);text-shadow:0 0 40px rgba(154,70,224,.6)}
+.cover.art img{position:absolute;left:16px;bottom:16px;width:56px;height:56px;border-radius:14px}
+
+.pj .ver{font-size:13px;font-weight:600;color:var(--mute);padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+.pj h3{font-size:30px}
+.pj p{margin:0;color:var(--mute);flex:1}
+.pj .tags{display:flex;flex-wrap:wrap;gap:6px}
+.pj .tags b{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.06)}
+.dls{display:grid;gap:8px;margin-top:4px}
+.dl{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:0 16px;border-radius:14px;text-decoration:none;font-weight:800;border:1.5px solid var(--line);background:rgba(255,255,255,.03);transition:background .2s,border-color .2s}
+.dl small{font-weight:600;font-size:13px;color:var(--mute)}
+.dl.wait{color:var(--mute);border-style:dashed}
+.dl.wait:hover{border-color:var(--line)}
+.dl:hover{border-color:var(--c)}
+.dl.mine{background:var(--c);border-color:var(--c);color:#fff}
+.dl.mine small{color:rgba(255,255,255,.85)}
+.more{font-size:14px;font-weight:600;color:var(--mute);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.more:hover{color:var(--ink);text-decoration:underline}
+.note{margin:24px 0 0;font-size:14px;color:var(--mute)}
+.links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.info{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--c);background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s}
+.info:hover{background:var(--c)}
+.acts{display:flex;gap:8px;width:100%}
+.info{position:relative;flex:1}
+.info.new::after{content:"";position:absolute;top:-5px;right:-5px;width:13px;height:13px;border-radius:50%;background:#ffd166;border:2.5px solid var(--bg2)}
+.dtabs{display:flex;gap:6px;padding:12px 20px 0}
+.dtabs button{flex:1;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--mute);font:inherit;font-weight:800;cursor:pointer}
+.dtabs button:hover{color:var(--ink)}
+.dtabs button[aria-selected=true]{background:var(--c);border-color:var(--c);color:#fff}
+.dtabs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.nw{padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.nw:last-child{padding:0;margin:0;border:0}
+.nw img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:14px}
+.nw time{font-size:14px;color:var(--mute)}
+.nw h3{font-size:28px;margin:4px 0 8px;text-wrap:balance}
+.nw p{margin:0;color:var(--mute);white-space:pre-line;overflow-wrap:anywhere}
+.nw ul{margin:12px 0 0;padding-left:20px;display:grid;gap:5px}
+.nw li::marker{color:var(--c)}
+.nempty{color:var(--mute);text-align:center;padding:34px 0}
+.info:focus-visible,.dclose:focus-visible{outline:2px solid #fff;outline-offset:2px}
+dialog.desc{width:min(680px,calc(100% - 24px));max-height:min(88vh,900px);padding:0;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:22px;background:var(--bg2);color:var(--ink);overflow:hidden}
+dialog.desc[open]{display:flex;flex-direction:column;animation:dIn .25s ease-out}
+dialog.desc::backdrop{background:rgba(8,2,6,.72);backdrop-filter:blur(4px)}
+@keyframes dIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){dialog.desc[open]{animation:none}}
+.dhead{display:flex;align-items:center;gap:14px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dhead img{width:44px;height:44px;border-radius:12px}
+.dhead h3{font-size:28px;margin:0;flex:1}
+.dclose{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-size:22px;cursor:pointer}
+.dclose:hover{background:rgba(255,255,255,.1)}
+.dbody{padding:20px 22px;overflow-y:auto;overscroll-behavior:contain;line-height:1.6}
+.dbody .lead{font-size:18px;margin:0 0 18px}
+.dbody h4{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--c);margin:22px 0 10px}
+.dbody ul.feat{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dbody ul.feat li{display:flex;gap:12px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.04);border-left:3px solid var(--c)}
+.dbody ul.feat li span{flex:none;width:24px;text-align:center}
+.dbody .os{display:grid;gap:10px}
+.dbody .os div{padding:12px 14px;border-radius:12px;border:1px solid var(--line)}
+.dbody .os b:first-child{display:block;margin-bottom:4px}
+.dbody kbd{font:700 13px/1 ui-monospace,monospace;padding:3px 7px;border-radius:6px;background:rgba(255,255,255,.1);border:1px solid var(--line)}
+.dbody .small{font-size:14px;color:var(--mute);margin:20px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.dfoot{padding:16px 20px;border-top:1px solid var(--line);background:rgba(0,0,0,.2)}
+.dfoot .dls{margin:0}
+.egg span{filter:blur(5px);cursor:pointer;transition:filter .3s}
+.egg span:hover,.egg span:focus{filter:none}
+</style>
+<section id="projects">
+  <div class="wrap">
+    <div class="head"><h2>Скачать</h2><p>Все программы Yurumi бесплатные. Кнопка под твою систему подсвечена.</p></div>
+    <div class="proj" id="pro"></div>
+    <p class="note" id="note"></p>
+  </div>
+</section>
+
+<style>
+#mods{border-top:1px solid var(--line)}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.cover.art.mod b{font-size:110px}
+.mod-ver{position:absolute;top:10px;right:10px}
+.howto{margin:24px 0 0;padding:16px 20px;border-radius:16px;border:1px dashed var(--line);color:var(--mute);font-size:15px}
+.howto b{color:var(--ink)}
+</style>
+<section id="mods">
+  <div class="wrap">
+    <div class="head"><h2>Моды</h2><p>Наши моды для Minecraft. Бесплатно, просто скачай .jar.</p></div>
+    <div class="mods" id="modlist"></div>
+    <p class="howto"><b>Как установить:</b> поставь Forge 1.20.1, скачай .jar и кинь его в папку <b>mods</b> в папке игры. Можно и через Yurumi Vizual — создай сборку на Forge 1.20.1 и добавь файл туда.</p>
+  </div>
+</section>
+
+<section id="socials">
+  <div class="wrap">
+    <div class="head"><h2>Соцсети</h2><p>Подписывайся, чтобы не пропустить новые ролики, стримы и обновления.</p></div>
+    <div class="grid" id="soc"></div>
+  </div>
+</section>
+
+<dialog class="desc" id="desc" aria-labelledby="descTitle">
+  <div class="dhead"><img src="img/avatar.webp" alt="" width="44" height="44"><h3 id="descTitle"></h3><button class="dclose" type="button" aria-label="Закрыть">✕</button></div>
+  <div class="dtabs" role="tablist"><button type="button" role="tab" id="tabDesc" data-tab="desc" aria-controls="descBody">Описание</button><button type="button" role="tab" id="tabNews" data-tab="news" aria-controls="descBody">Новости</button></div>
+  <div class="dbody" id="descBody" role="tabpanel" tabindex="0"></div>
+  <div class="dfoot"><div class="dls" id="descDls"></div></div>
+</dialog>
+
+<style>
+:root{--bg:#120709;--bg2:#1d0c0f;--ink:#f8ede3;--mute:#cbb0a8;--line:rgba(248,237,227,.13)}
+h1,h2,h3{font-family:Montserrat,Manrope,system-ui,sans-serif;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+nav{background:rgba(18,7,9,.88)}
+nav ul a{min-height:44px;display:inline-flex;align-items:center}
+.hero{background:linear-gradient(#1a090c,#2b0c12 70%)}
+.hero h1{letter-spacing:-.05em;font-size:clamp(60px,9.500vw,132px)}
+.hero h1 span{color:inherit}
+.hero p{color:var(--ink);font-weight:600}
+.hero .btn.main{box-shadow:none}
+.hero .btn.ghost{background:var(--ink);color:#230a0e;border-color:var(--ink)}
+.track{box-shadow:0 28px 60px rgba(10,2,4,.6)}
+.sctl button{background:#230a0e}
+.dots i{background:#8a5a55}.dots i.on{background:var(--ink)}
+#projects{background:none}
+.head{margin-bottom:28px}
+.proj{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.pj{border-top:1px solid var(--line);border-radius:20px;transition:border-color .2s}
+.pj:hover{border-color:var(--c)}
+.pj h3{font-size:25px}
+.proj .pj{grid-column:span 2}
+.proj .pj:nth-child(1),.proj .pj:nth-child(3),.proj .pj:nth-child(6),.proj .pj:nth-child(7){grid-column:span 3}
+.proj .pj:nth-child(2){order:4}.proj .pj:nth-child(4),.proj .pj:nth-child(5){order:3}.proj .pj:nth-child(6),.proj .pj:nth-child(7){order:5}
+.dls{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dls .dl:only-child,.dls .dl:first-child:nth-last-child(odd){grid-column:1/-1}
+.pj .cover .ver{background:#120709;color:var(--ink);border:0}
+.dhead h3{font-size:24px}.nw h3{font-size:23px}
+.card .wm{opacity:.22}
+@media(max-width:1000px){.proj .pj:nth-child(n){grid-column:span 3;order:0}.proj .pj:nth-child(7){grid-column:1/-1}}
+@media(max-width:860px){.hero .scene circle:nth-of-type(2){fill:#6d1420}.hero .scene circle:nth-of-type(1){opacity:.5}}
+@media(max-width:680px){.proj .pj:nth-child(n){grid-column:1/-1}section{padding:56px 0}.dls{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{flex-direction:column;align-items:flex-start;gap:10px;padding:16px}.card em{position:absolute;right:14px;top:14px}}
+footer{padding:40px 0 48px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .fav{width:40px;height:40px;border-radius:11px;display:block}
+</style>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Yurumi · Aifrut · Иконки соцсетей: <a href="https://fontawesome.com" target="_blank" rel="noopener">Font Awesome</a> (CC BY 4.0)</span>
+    <img class="fav" src="img/avatar.webp" alt="Yurumi" width="40" height="40">
+  </div>
+</footer>
+
+<script>
+{
+  const GH = "aifrutmedia";
+
+  const ICONS = {"rumi": "M320 544C461.4 544 576 436.5 576 304C576 171.5 461.4 64 320 64C178.6 64 64 171.5 64 304C64 358.3 83.2 408.3 115.6 448.5L66.8 540.8C62 549.8 63.5 560.8 70.4 568.3C77.3 575.8 88.2 578.1 97.5 574.1L215.9 523.4C247.7 536.6 282.9 544 320 544zM192 272C209.7 272 224 286.3 224 304C224 321.7 209.7 336 192 336C174.3 336 160 321.7 160 304C160 286.3 174.3 272 192 272zM320 272C337.7 272 352 286.3 352 304C352 321.7 337.7 336 320 336C302.3 336 288 321.7 288 304C288 286.3 302.3 272 320 272zM416 304C416 286.3 430.3 272 448 272C465.7 272 480 286.3 480 304C480 321.7 465.7 336 448 336C430.3 336 416 321.7 416 304z", "discord": "M524.5 133.8C524.3 133.5 524.1 133.2 523.7 133.1C485.6 115.6 445.3 103.1 404 96C403.6 95.9 403.2 96 402.9 96.1C402.6 96.2 402.3 96.5 402.1 96.9C396.6 106.8 391.6 117.1 387.2 127.5C342.6 120.7 297.3 120.7 252.8 127.5C248.3 117 243.3 106.8 237.7 96.9C237.5 96.6 237.2 96.3 236.9 96.1C236.6 95.9 236.2 95.9 235.8 95.9C194.5 103 154.2 115.5 116.1 133C115.8 133.1 115.5 133.4 115.3 133.7C39.1 247.5 18.2 358.6 28.4 468.2C28.4 468.5 28.5 468.7 28.6 469C28.7 469.3 28.9 469.4 29.1 469.6C73.5 502.5 123.1 527.6 175.9 543.8C176.3 543.9 176.7 543.9 177 543.8C177.3 543.7 177.7 543.4 177.9 543.1C189.2 527.7 199.3 511.3 207.9 494.3C208 494.1 208.1 493.8 208.1 493.5C208.1 493.2 208.1 493 208 492.7C207.9 492.4 207.8 492.2 207.6 492.1C207.4 492 207.2 491.8 206.9 491.7C191.1 485.6 175.7 478.3 161 469.8C160.7 469.6 160.5 469.4 160.3 469.2C160.1 469 160 468.6 160 468.3C160 468 160 467.7 160.2 467.4C160.4 467.1 160.5 466.9 160.8 466.7C163.9 464.4 167 462 169.9 459.6C170.2 459.4 170.5 459.2 170.8 459.2C171.1 459.2 171.5 459.2 171.8 459.3C268 503.2 372.2 503.2 467.3 459.3C467.6 459.2 468 459.1 468.3 459.1C468.6 459.1 469 459.3 469.2 459.5C472.1 461.9 475.2 464.4 478.3 466.7C478.5 466.9 478.7 467.1 478.9 467.4C479.1 467.7 479.1 468 479.1 468.3C479.1 468.6 479 468.9 478.8 469.2C478.6 469.5 478.4 469.7 478.2 469.8C463.5 478.4 448.2 485.7 432.3 491.6C432.1 491.7 431.8 491.8 431.6 492C431.4 492.2 431.3 492.4 431.2 492.7C431.1 493 431.1 493.2 431.1 493.5C431.1 493.8 431.2 494 431.3 494.3C440.1 511.3 450.1 527.6 461.3 543.1C461.5 543.4 461.9 543.7 462.2 543.8C462.5 543.9 463 543.9 463.3 543.8C516.2 527.6 565.9 502.5 610.4 469.6C610.6 469.4 610.8 469.2 610.9 469C611 468.8 611.1 468.5 611.1 468.2C623.4 341.4 590.6 231.3 524.2 133.7zM222.5 401.5C193.5 401.5 169.7 374.9 169.7 342.3C169.7 309.7 193.1 283.1 222.5 283.1C252.2 283.1 275.8 309.9 275.3 342.3C275.3 375 251.9 401.5 222.5 401.5zM417.9 401.5C388.9 401.5 365.1 374.9 365.1 342.3C365.1 309.7 388.5 283.1 417.9 283.1C447.6 283.1 471.2 309.9 470.7 342.3C470.7 375 447.5 401.5 417.9 401.5z", "youtube": "M581.7 188.1C575.5 164.4 556.9 145.8 533.4 139.5C490.9 128 320.1 128 320.1 128C320.1 128 149.3 128 106.7 139.5C83.2 145.8 64.7 164.4 58.4 188.1C47 231 47 320.4 47 320.4C47 320.4 47 409.8 58.4 452.7C64.7 476.3 83.2 494.2 106.7 500.5C149.3 512 320.1 512 320.1 512C320.1 512 490.9 512 533.5 500.5C557 494.2 575.5 476.3 581.8 452.7C593.2 409.8 593.2 320.4 593.2 320.4C593.2 320.4 593.2 231 581.8 188.1zM264.2 401.6L264.2 239.2L406.9 320.4L264.2 401.6z", "tiktok": "M544.5 273.9C500.5 274 457.5 260.3 421.7 234.7L421.7 413.4C421.7 446.5 411.6 478.8 392.7 506C373.8 533.2 347.1 554 316.1 565.6C285.1 577.2 251.3 579.1 219.2 570.9C187.1 562.7 158.3 545 136.5 520.1C114.7 495.2 101.2 464.1 97.5 431.2C93.8 398.3 100.4 365.1 116.1 336C131.8 306.9 156.1 283.3 185.7 268.3C215.3 253.3 248.6 247.8 281.4 252.3L281.4 342.2C266.4 337.5 250.3 337.6 235.4 342.6C220.5 347.6 207.5 357.2 198.4 369.9C189.3 382.6 184.4 398 184.5 413.8C184.6 429.6 189.7 444.8 199 457.5C208.3 470.2 221.4 479.6 236.4 484.4C251.4 489.2 267.5 489.2 282.4 484.3C297.3 479.4 310.4 469.9 319.6 457.2C328.8 444.5 333.8 429.1 333.8 413.4L333.8 64L421.8 64C421.7 71.4 422.4 78.9 423.7 86.2C426.8 102.5 433.1 118.1 442.4 131.9C451.7 145.7 463.7 157.5 477.6 166.5C497.5 179.6 520.8 186.6 544.6 186.6L544.6 274z", "twitch": "M455.4 167.5L416.8 167.5L416.8 277.2L455.4 277.2L455.4 167.5zM349.2 167L310.6 167L310.6 276.8L349.2 276.8L349.2 167zM185 64L88.5 155.4L88.5 484.6L204.3 484.6L204.3 576L300.8 484.6L378.1 484.6L551.9 320L551.9 64L185 64zM513.3 301.8L436.1 374.9L358.9 374.9L291.3 438.9L291.3 374.9L204.4 374.9L204.4 100.6L513.3 100.6L513.3 301.8z", "instagram": "M320.3 205C256.8 204.8 205.2 256.2 205 319.7C204.8 383.2 256.2 434.8 319.7 435C383.2 435.2 434.8 383.8 435 320.3C435.2 256.8 383.8 205.2 320.3 205zM319.7 245.4C360.9 245.2 394.4 278.5 394.6 319.7C394.8 360.9 361.5 394.4 320.3 394.6C279.1 394.8 245.6 361.5 245.4 320.3C245.2 279.1 278.5 245.6 319.7 245.4zM413.1 200.3C413.1 185.5 425.1 173.5 439.9 173.5C454.7 173.5 466.7 185.5 466.7 200.3C466.7 215.1 454.7 227.1 439.9 227.1C425.1 227.1 413.1 215.1 413.1 200.3zM542.8 227.5C541.1 191.6 532.9 159.8 506.6 133.6C480.4 107.4 448.6 99.2 412.7 97.4C375.7 95.3 264.8 95.3 227.8 97.4C192 99.1 160.2 107.3 133.9 133.5C107.6 159.7 99.5 191.5 97.7 227.4C95.6 264.4 95.6 375.3 97.7 412.3C99.4 448.2 107.6 480 133.9 506.2C160.2 532.4 191.9 540.6 227.8 542.4C264.8 544.5 375.7 544.5 412.7 542.4C448.6 540.7 480.4 532.5 506.6 506.2C532.8 480 541 448.2 542.8 412.3C544.9 375.3 544.9 264.5 542.8 227.5zM495 452C487.2 471.6 472.1 486.7 452.4 494.6C422.9 506.3 352.9 503.6 320.3 503.6C287.7 503.6 217.6 506.2 188.2 494.6C168.6 486.8 153.5 471.7 145.6 452C133.9 422.5 136.6 352.5 136.6 319.9C136.6 287.3 134 217.2 145.6 187.8C153.4 168.2 168.5 153.1 188.2 145.2C217.7 133.5 287.7 136.2 320.3 136.2C352.9 136.2 423 133.6 452.4 145.2C472 153 487.1 168.1 495 187.8C506.7 217.3 504 287.3 504 319.9C504 352.5 506.7 422.6 495 452z", "telegram": "M320 72C183 72 72 183 72 320C72 457 183 568 320 568C457 568 568 457 568 320C568 183 457 72 320 72zM435 240.7C431.3 279.9 415.1 375.1 406.9 419C403.4 437.6 396.6 443.8 390 444.4C375.6 445.7 364.7 434.9 350.7 425.7C328.9 411.4 316.5 402.5 295.4 388.5C270.9 372.4 286.8 363.5 300.7 349C304.4 345.2 367.8 287.5 369 282.3C369.2 281.6 369.3 279.2 367.8 277.9C366.3 276.6 364.2 277.1 362.7 277.4C360.5 277.9 325.6 300.9 258.1 346.5C248.2 353.3 239.2 356.6 231.2 356.4C222.3 356.2 205.3 351.4 192.6 347.3C177.1 342.3 164.7 339.6 165.8 331C166.4 326.5 172.5 322 184.2 317.3C256.5 285.8 304.7 265 328.8 255C397.7 226.4 412 221.4 421.3 221.2C423.4 221.2 427.9 221.7 430.9 224.1C432.9 225.8 434.1 228.2 434.4 230.8C434.9 234 435 237.3 434.8 240.6z", "github": "M280.5 426.5C214.5 418.5 168 371 168 309.5C168 284.5 177 257.5 192 239.5C185.5 223 186.5 188 194 173.5C214 171 241 181.5 257 196C276 190 296 187 320.5 187C345 187 365 190 383 195.5C398.5 181.5 426 171 446 173.5C453 187 454 222 447.5 239C463.5 258 472 283.5 472 309.5C472 371 425.5 417.5 358.5 426C375.5 437 387 461 387 488.5L387 540.5C387 555.5 399.5 564 414.5 558C505 523.5 576 433 576 321C576 179.5 461 64 319.5 64C178 64 64 179.5 64 321C64 432 134.5 524 229.5 558.5C243 563.5 256 554.5 256 541L256 501C249 504 240 506 232 506C199 506 179.5 488 165.5 454.5C160 441 154 433 142.5 431.5C136.5 431 134.5 428.5 134.5 425.5C134.5 419.5 144.5 415 154.5 415C169 415 181.5 424 194.5 442.5C204.5 457 215 463.5 227.5 463.5C240 463.5 248 459 259.5 447.5C268 439 274.5 431.5 280.5 426.5z"};
+
+  const socials = [
+    { name: "Rumi", icon: "rumi", note: "Наша соцсеть", k: "友", c: "#e8213f", g: "linear-gradient(135deg,#ff4d6d,#b3001b)", url: "https://rumi-net.pages.dev" },
+    { name: "Discord", icon: "discord", note: "Сервер комьюнити", k: "話", c: "#5865f2", url: "https://discord.gg/MbtQrDw8qd" },
+    { name: "YouTube", icon: "youtube", note: "Yurumi 剣 Vizual", k: "映", c: "#ff0033", url: "https://www.youtube.com/@Yurumi剣Vizual/videos" },
+    { name: "TikTok", icon: "tiktok", note: "@yurumivizual", k: "踊", c: "#25f4ee", g: "linear-gradient(135deg,#25f4ee,#000 45%,#000 55%,#fe2c55)", url: "https://www.tiktok.com/@yurumivizual" },
+    { name: "Twitch", icon: "twitch", note: "Стримы", k: "配", c: "#9146ff", url: "https://www.twitch.tv/aifrutmedia" },
+    { name: "Instagram", icon: "instagram", note: "Фото и новости", k: "写", c: "#e1306c", g: "linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 50%,#962fbf 75%,#4f5bd5)", url: "" },
+    { name: "Telegram", icon: "telegram", note: "Канал с обновлениями", k: "信", c: "#27a7e7", url: "https://t.me/Yurrumi" },
+    { name: "GitHub", icon: "github", note: "Релизы программ", k: "庫", c: "#8b949e", g: "#24292f", url: "https://github.com/" + GH }
+  ];
+
+  const DESC = {
+    cut: `
+      <p class="lead"><b>Запись, эфир и монтаж в одной программе.</b> Снимай сколько хочешь, потом нажми «Смонтировать»: все записи сами встанут на дорожку по порядку. Всё на русском и в японском стиле.</p>
+      <h4>Студия</h4>
+      <ul class="feat">
+        <li><span>🎥</span><div><b>Экран, камера, микрофон и звук игры.</b> Запись до 4K и 60 кадров. Есть готовые сцены: игра, разговор, начало, перерыв</div></li>
+        <li><span>📡</span><div><b>Эфир сразу на несколько площадок:</b> Twitch, YouTube, Kick, TikTok. Канал привязываешь один раз</div></li>
+        <li><span>🔖</span><div><b>«Отметить момент»:</b> потом ролик сам соберётся из лучших мест</div></li>
+      </ul>
+      <h4>Монтаж</h4>
+      <ul class="feat">
+        <li><span>✨</span><div><b>41 эффект, 24 перехода, 10 готовых стилей,</b> титры, музыка и звуки</div></li>
+        <li><span>🎞</span><div>Слоу-мо с рывками, нарезка под удары музыки, цвет, хромакей, ключевые кадры</div></li>
+        <li><span>📥</span><div>Свои шрифты, фильтры <code>.cube</code> и эффекты</div></li>
+        <li><span>📱</span><div>Готовые размеры для YouTube, Shorts, TikTok и Discord. После сборки помогает выложить ролик</div></li>
+      </ul>
+      <h4>Для новичков и слабых ПК</h4>
+      <ul class="feat">
+        <li><span>🎓</span><div><b>11 уроков</b> прямо в программе: она сама показывает, куда нажать</div></li>
+        <li><span>🪶</span><div>Настройки для слабого, среднего и сильного компьютера</div></li>
+        <li><span>🌸</span><div>Свой сад сакуры, который растёт от твоих роликов</div></li>
+      </ul>
+      <h4>Как запустить</h4>
+      <div class="os">
+        <div><b>🪟 Windows 10 / 11</b>Скачай <code>.exe</code>, открой и нажми «Да»: программа установится и появится на рабочем столе. Если появится «Система Windows защитила ваш компьютер», нажми <b>Подробнее → Выполнить в любом случае</b>: у программы нет цифровой подписи.</div>
+        <div><b>🍎 macOS</b>Распакуй <code>.zip</code> и перетащи программу в «Программы». В первый раз macOS её остановит: открой <b>Системные настройки → Конфиденциальность и безопасность</b> и нажми <b>Всё равно открыть</b>. Нужен установленный Google Chrome.</div>
+        <div><b>🐧 Linux</b>Распакуй <code>.tar.gz</code> и запусти <code>install.sh</code> из папки. Нужен Google Chrome или Chromium.</div>
+      </div>
+      <p>Готовые ролики и записи лежат в папке «Видео», «Yurumi Cut».</p>
+      <p class="small">Если в записи вместо игры чёрный экран, поставь в игре режим «Окно без рамки». На Linux эфир пока идёт только на Twitch. Нашёл баг — пиши в наш Discord.</p>`,
+    rumi: `
+      <p class="lead"><b>Наша соцсеть в японском стиле.</b> Лента без рекламы, личные сообщения, группы и друзья.</p>
+      <h4>Что внутри</h4>
+      <ul class="feat">
+        <li><span>💬</span><div><b>Личка и группы:</b> голосовые, пересылка, закреплённые сообщения и игры прямо в чате</div></li>
+        <li><span>📞</span><div><b>Групповые звонки</b> до четырёх человек</div></li>
+        <li><span>📰</span><div><b>Лента:</b> посты, репосты, опросы, упоминания и истории с музыкой</div></li>
+      </ul>
+      <h4>Как начать</h4>
+      <div class="os"><div><b>Прямо в браузере</b>Открой Rumi и зарегистрируйся. Регистрация открыта для всех.</div></div>`,
+    emulator: `
+      <p class="lead"><b>Свой эмулятор Android в японском стиле.</b> Мобильные игры на компьютере, одно окно и ничего лишнего.</p>
+      <h4>Что внутри</h4>
+      <ul class="feat">
+        <li><span>🏮</span><div><b>Фонарь вместо «Пуска»:</b> зажёг, и Android запустился</div></li>
+        <li><span>🛍</span><div><b>Play Маркет</b> и установка своих APK и XAPK: просто брось файл в окно</div></li>
+        <li><span>⌨</span><div><b>Клавиши поверх игры:</b> свои кнопки и джойстик WASD, включаются на <kbd>F12</kbd></div></li>
+        <li><span>🎛</span><div><b>Панели по бокам:</b> громкость, скриншот, весь экран и настройки рядом с игрой</div></li>
+      </ul>
+      <h4>Для слабых ПК</h4>
+      <ul class="feat">
+        <li><span>🪶</span><div>Три пресета, программа сама советует подходящий</div></li>
+        <li><span>🧹</span><div>Лишние приложения Android можно отключить, чтобы не ели память</div></li>
+      </ul>
+      <h4>Когда можно скачать</h4>
+      <div class="os"><div><b>В разработке</b>Сейчас проверяем на своих компьютерах. Понадобится Windows и включённая виртуализация. О выходе напишем в новостях, Discord и Telegram.</div></div>
+      <p class="small">Yurumi Emulator не связан с Google. Android и Google Play — товарные знаки Google LLC.</p>`,
+    os: `
+      <p class="lead"><b>Своя система в японском стиле на базе Windows 11.</b> Снаружи всё своё: панель, Пуск, файлы и параметры. Внутри остаётся Windows, поэтому игры и программы работают как обычно.</p>
+      <h4>Свой рабочий стол</h4>
+      <ul class="feat">
+        <li><span>🔴</span><div><b>Пуск-солнце:</b> нажми на солнце или клавишу Win и сразу печатай название программы</div></li>
+        <li><span>⛩</span><div><b>Панель-тории:</b> открытые окна, язык, сеть и часы. В полноэкранной игре она прячется</div></li>
+        <li><span>📁</span><div><b>Свои «Файлы», «Параметры» и «Монитор»</b>, который показывает, кто занимает память</div></li>
+        <li><span>🎨</span><div><b>4 цвета:</b> Красный, Сакура, Индиго и Золото</div></li>
+      </ul>
+      <h4>Чистка и скорость</h4>
+      <ul class="feat">
+        <li><span>🧹</span><div>Убирает рекламу, виджеты, Copilot и ненужные встроенные приложения</div></li>
+        <li><span>⚡</span><div>Меньше работы в фоне: телеметрия на минимум, Edge не висит, автозапуск выбираешь сам</div></li>
+        <li><span>🪶</span><div>Оболочка весит около 3 МБ, и браузера внутри нет</div></li>
+        <li><span>🛡</span><div>Защитник и обновления Windows не трогает</div></li>
+        <li><span>↩</span><div><b>Откат одной кнопкой:</b> старые настройки сохраняются перед изменениями</div></li>
+      </ul>
+      <h4>Как поставить</h4>
+      <div class="os">
+        <div><b>🪟 Только Windows 11</b>Ставится поверх обычной Windows, переустанавливать ничего не нужно. Скачай <code>.exe</code>, открой и нажми <b>Включить Yurumi OS</b>. Если появится «Windows защитила ваш компьютер», нажми <b>Подробнее → Выполнить в любом случае</b>: у программы нет платной подписи.</div>
+        <div><b>↩ Не понравилось</b>Открой программу и нажми <b>Вернуть обратно</b>. Удалённые встроенные приложения иногда нужно ставить заново из Microsoft Store.</div>
+        <div><b>🧪 Это бета</b>Могут быть ошибки. Перед запуском сохрани открытые проекты и важные файлы. Нашёл баг: пиши в тикет в нашем Discord и приложи скрин.</div>
+      </div>
+      <p class="small">Yurumi OS не связана с Microsoft. Windows — товарный знак Microsoft.</p>`,
+    clicker: `
+      <p class="lead">Свой автокликер от <b>Yurumi 剣</b>. Кликает за тебя в <b>любой программе</b>: игры, браузер, что угодно. Бесплатный и лёгкий, работает на <b>Windows, macOS и Linux</b>.</p>
+      <h4>Что умеет</h4>
+      <ul class="feat">
+        <li><span>🖱</span><div>До <b>1000 кликов в секунду</b> или свой интервал: часы, минуты, секунды, миллисекунды</div></li>
+        <li><span>🔴</span><div>Левая, правая или средняя кнопка, одинарный или двойной клик</div></li>
+        <li><span>🎯</span><div>Кликает там, где курсор, или в <b>своей точке</b> на экране</div></li>
+        <li><span>🔁</span><div>Работает до остановки или нужное количество раз</div></li>
+        <li><span>⌨</span><div>Старт и стоп на <kbd>F6</kbd> (можно поменять на <kbd>F7</kbd>–<kbd>F10</kbd>), работает из любого окна</div></li>
+        <li><span>🌸</span><div>Случайный разброс, чтобы клики были неровными, как у человека</div></li>
+        <li><span>🛡</span><div>Не кликает по своему окну. Уведи курсор в <b>левый верхний угол</b>, и он сразу остановится</div></li>
+        <li><span>💾</span><div>Сам запоминает настройки</div></li>
+      </ul>
+      <h4>Как запустить</h4>
+      <div class="os">
+        <div><b>🪟 Windows 10 / 11</b>Скачай <code>.exe</code> и открой. Если появится «Windows защитил ваш компьютер», нажми <b>Подробнее → Выполнить в любом случае</b>: у программы просто нет цифровой подписи.</div>
+        <div><b>🍎 macOS</b>Только Mac на Apple Silicon (M1 и новее). Распакуй <code>.zip</code> и открой через <b>правый клик → Открыть</b>. Если macOS попросит доступ в «Универсальном доступе», разреши, иначе кликер не сможет нажимать.</div>
+        <div><b>🐧 Linux</b>Распакуй <code>.tar.gz</code> и запусти программу из папки.</div>
+      </div>
+      <p class="small">Чтобы кликать в программе, запущенной от имени администратора, запусти кликер тоже от администратора. На многих серверах Minecraft и в Roblox автокликеры запрещены, так что пользуйся там, где можно.</p>`,
+    vizual: `
+      <p class="lead"><b>Наш лаунчер Minecraft</b> в японском стиле, сделан специально для сервера Yurumi. Все версии Minecraft, сборки как в Modrinth App и свои PvP-визуалы.</p>
+      <h4>PvP-визуалы Yurumi</h4>
+      <ul class="feat">
+        <li><span>⚔️</span><div>На <b>1.21.1 и 1.21.11</b>: метка цели, Target HUD, частицы удара сакурой, трейл, шляпа каса, свой прицел, сакура в воздухе</div></li>
+        <li><span>🎨</span><div>Цвета: <b>Киноварь, Сакура, Золото, Лёд</b></div></li>
+        <li><span>👁</span><div>Видно только тебе. <b>Это косметика, а не чит</b></div></li>
+      </ul>
+      <h4>Что внутри</h4>
+      <ul class="feat">
+        <li><span>📦</span><div><b>Сборки:</b> Vanilla, Fabric, Forge, NeoForge, Quilt и сборки с визуалами Yurumi</div></li>
+        <li><span>🔎</span><div><b>Моды, шейдеры, ресурспаки:</b> качаешь прямо из лаунчера с Modrinth и CurseForge</div></li>
+        <li><span>🛠</span><div><b>Сам чинит сборки:</b> докачивает, решает конфликты, показывает, какие моды не работают</div></li>
+        <li><span>🛡</span><div><b>Проверка модов на вирусы:</b> ловит стилеры и вредоносные моды</div></li>
+        <li><span>🎵</span><div><b>Музыка:</b> Spotify и SoundCloud прямо в лаунчере</div></li>
+        <li><span>👕</span><div><b>Свой скин:</b> с компьютера или по нику</div></li>
+        <li><span>☕</span><div><b>Java ставится сама,</b> ничего не надо качать отдельно</div></li>
+        <li><span>🎮</span><div><b>Статус в Discord:</b> «Играет в Yurumi Vizual»</div></li>
+        <li><span>🔄</span><div><b>Обновляется сам</b></div></li>
+      </ul>
+      <h4>Кто может играть</h4>
+      <ul class="feat">
+        <li><span>🔓</span><div><b>Любой.</b> Можно с офлайн-ником или через аккаунт Microsoft</div></li>
+      </ul>
+      <h4>Как установить</h4>
+      <div class="os">
+        <div><b>🪟 Windows</b>Скачай установщик <code>.exe</code> и запусти. Если появится «Система Windows защитила ваш компьютер», нажми <b>Подробнее → Выполнить в любом случае</b>.</div>
+        <div><b>🍎 macOS</b><code>.dmg</code> для M1–M4 или для Intel. Кнопки внизу сами разделены.</div>
+        <div><b>🐧 Linux</b>Файл <code>.AppImage</code>: скачай и запусти.</div>
+      </div>
+      <p class="small">Нашёл баг или есть идея — пиши в тикеты в нашем Discord 💬</p>`,
+    browser: `
+      <p class="lead"><b>Наш браузер</b> в японском стиле, открыт для всех. Работает на движке Chromium и открывает любые сайты, как Chrome или Opera.</p>
+      <h4>Что внутри</h4>
+      <ul class="feat">
+        <li><span>🎨</span><div><b>Темы:</b> 6 готовых и конструктор своей — цвета, фото, <b>гифки и видео</b> на фон, эффекты (сакура, снег, светлячки…)</div></li>
+        <li><span>🛡</span><div><b>Без рекламы:</b> встроенный блокировщик и пропуск рекламы на YouTube</div></li>
+        <li><span>🔑</span><div><b>Пароли:</b> браузер сам предлагает сохранить, всё зашифровано</div></li>
+        <li><span>🎵</span><div><b>Музыка сбоку:</b> Spotify, YouTube Music, SoundCloud, свои mp3. Играет, пока сидишь на других сайтах</div></li>
+        <li><span>🧩</span><div><b>Расширения Chrome</b>, 🌐 <b>переводчик сайтов</b> и 🕶 <b>инкогнито</b></div></li>
+        <li><span>🌙</span><div><b>Тёмные сайты:</b> Google и другие в цветах твоей темы</div></li>
+        <li><span>🎮</span><div><b>Статус в Discord:</b> «Играет в Yurumi Browser»</div></li>
+        <li><span>🔄</span><div><b>Обновляется сам</b></div></li>
+      </ul>
+      <h4>Как установить</h4>
+      <div class="os">
+        <div><b>🪟 Windows</b>Скачай установщик <code>.exe</code> и запусти. Если появится «Система Windows защитила ваш компьютер», нажми <b>Подробнее → Выполнить в любом случае</b>.</div>
+        <div><b>🍎 macOS</b><code>.dmg</code> для M1–M4 или для Intel. Кнопки внизу сами разделены.</div>
+        <div><b>🐧 Linux</b>Файл <code>.AppImage</code>: скачай и запусти.</div>
+      </div>
+      <p class="small">Нашёл баг или есть идея — пиши в тикеты в нашем Discord 💬<br><span class="egg">🌕 Пасхалка: <span>попробуй нажать на луну на стартовой</span></span></p>`,
+    ceris: `
+      <p class="lead"><b>Королева Энда.</b> Она не преследует тебя. Она тебя вообще не замечает.</p>
+      <p>Церис холодная, гордая и сильная, и её внимание придётся заслужить. Это симулятор отношений без сюжета и концовок: только ты, она и то, что между вами получится.</p>
+      <h4>Как начать</h4>
+      <ul class="feat">
+        <li><span>👁</span><div><b>Око Церис.</b> Скрафти его из Ока Эндера и 2 осколков аметиста и призови её ночью или в Энде</div></li>
+        <li><span>⚔</span><div><b>Знакомство.</b> Убей 20 монстров, и она обратит на тебя внимание</div></li>
+      </ul>
+      <h4>Стадии отношений</h4>
+      <ul class="feat">
+        <li><span>🤍</span><div><b>Незнакомец.</b> Она смотрит сквозь тебя</div></li>
+        <li><span>🛡</span><div><b>Друг.</b> Помогает в бою</div></li>
+        <li><span>🌙</span><div><b>Близкий друг.</b> Сама приходит в гости</div></li>
+        <li><span>💜</span><div><b>Возлюбленная.</b> Остаётся с тобой и дарит свой чёрный клинок</div></li>
+      </ul>
+      <h4>Подарки</h4>
+      <ul class="feat">
+        <li><span>💎</span><div><b>Кристалл Энда</b> — её любимый подарок</div></li>
+        <li><span>🌸</span><div>Цветы она примет только на романтической стадии</div></li>
+      </ul>
+      <h4>Чего делать нельзя</h4>
+      <ul class="feat">
+        <li><span>🚫</span><div>Убивать эндерменов</div></li>
+        <li><span>💀</span><div>Бить её: она убивает с одного удара</div></li>
+        <li><span>🥀</span><div>Флиртовать слишком рано</div></li>
+      </ul>
+      <h4>Награда</h4>
+      <ul class="feat">
+        <li><span>🗡</span><div><b>Клинок Матриарха.</b> Чёрный меч с огромным уроном, его дарит только возлюбленная</div></li>
+      </ul>
+      <h4>Как установить</h4>
+      <div class="os"><div><b>⚙ Forge 1.20.1</b>Поставь Forge 1.20.1, скачай <code>.jar</code> и кинь его в папку <code>mods</code>. Можно и через Yurumi Vizual: создай сборку на Forge 1.20.1 и добавь файл туда.</div></div>
+      <p class="small" style="font-style:italic;text-align:center">Королевы не влюбляются. Почти. 🌌</p>`,
+    carissa: `
+      <p class="lead"><b>Вампирша, которая выбрала тебя.</b> Сначала ты замечаешь её вдалеке. Она просто стоит и смотрит. Отворачиваешься, а она уже ближе.</p>
+      <p>Карисса начинает как хоррор-сталкер, а может стать твоей самой преданной напарницей. Это зависит только от тебя.</p>
+      <h4>Как начать</h4>
+      <ul class="feat">
+        <li><span>🌹</span><div><b>Кровавая роза.</b> Скрафти её из мака, редстоуна и сладких ягод и поговори с ней… если осмелишься</div></li>
+      </ul>
+      <h4>Шкала отношений 0–100</h4>
+      <ul class="feat">
+        <li><span>🩸</span><div><b>Охотница</b> → <b>Настороженная</b> → <b>Подруга</b> → <b>Преданная</b> → <b>Возлюбленная</b></div></li>
+      </ul>
+      <h4>Хоррор</h4>
+      <ul class="feat">
+        <li><span>👁</span><div><b>3 акта:</b> шёпот, скримеры, погони, сломанные факелы, фейковые сообщения в чате и страницы её дневника</div></li>
+        <li><span>🌕</span><div><b>Кровавая луна</b> каждую 4-ю ночь: она срывается, даже если вы друзья. Утром извиняется</div></li>
+      </ul>
+      <h4>Если подружиться</h4>
+      <ul class="feat">
+        <li><span>⚔</span><div><b>Напарница:</b> ходит за тобой, сидит, защищает мечом и болтает в чате</div></li>
+        <li><span>🎁</span><div><b>Подарки:</b> дари что угодно. Меч она берёт в руку, броню надевает, а плохой подарок кидает обратно в тебя</div></li>
+        <li><span>💍</span><div><b>Свадьба</b> с кольцом и фейерверками</div></li>
+        <li><span>🧛</span><div><b>Вампиризм:</b> сила ночью, а днём горишь на солнце</div></li>
+      </ul>
+      <h4>Сюжет</h4>
+      <ul class="feat">
+        <li><span>📜</span><div><b>6 заданий и 5 концовок:</b> Человек, Вечная ночь, Добыча, Выживший, Тишина</div></li>
+        <li><span>👤</span><div>Можно играть за парня или за девушку, она обращается к тебе в нужном роде</div></li>
+      </ul>
+      <h4>Как установить</h4>
+      <div class="os"><div><b>⚙ Forge 1.20.1</b>Поставь Forge 1.20.1, скачай <code>.jar</code> и кинь его в папку <code>mods</code>. Можно и через Yurumi Vizual: создай сборку на Forge 1.20.1 и добавь файл туда.</div></div>
+      <p class="small" style="font-style:italic;text-align:center">Беги. Пожалуйста, беги. 🦇</p>`
+  };
+
+  const projects = [
+    { id: "cut", name: "Yurumi Cut", k: "切", c: "#e23b30", feed: "cut.json", files: { win: "files/Yurumi-Cut-Windows.exe", macarm: "files/Yurumi-Cut-macOS-M1.zip", mac: "files/Yurumi-Cut-macOS-Intel.zip", linux: "files/Yurumi-Cut-Linux.tar.gz" }, img: "img/cut.webp", os: ["win", "mac", "linux"], text: "Запись до 4K, эфир сразу на Twitch, YouTube и Kick, монтаж. Всё в одной программе. Эффекты, переходы, титры и уроки для новичков.", tags: ["Монтаж", "Запись", "Слабые ПК"] },
+    { id: "emulator", name: "Yurumi Emulator", k: "遊", c: "#e8213f", img: "img/emulator.svg", soon: "В разработке", text: "Android-игры на компьютере. Play Маркет, установка APK, клавиши поверх игры и пресеты для слабых ПК.", tags: ["Android", "Windows", "Слабые ПК"] },
+    { id: "os", name: "Yurumi OS", k: "夜", c: "#ff4a4d", feed: "os.json", files: { win: "https://github.com/aifrutmedia/yurumi-mods/releases/download/os-1.0-beta1/Yurumi-OS-Windows.exe" }, img: "img/os.webp", os: ["win"], text: "Тестовая версия. Свой рабочий стол и чистка Windows 11 от лишнего одной кнопкой. Ставится поверх обычной Windows, файлы и игры остаются.", tags: ["Бета", "Windows 11", "Оптимизация"] },
+    { id: "vizual", name: "Yurumi Vizual", k: "剣", c: "#e8213f", repo: "yurumi-vizual-releases", img: "img/vizual.webp", os: ["win", "mac", "linux"], text: "Лаунчер Minecraft со сборками, контентом с Modrinth и CurseForge и PvP-визуалами Yurumi.", tags: ["Minecraft", "PvP-визуалы"] },
+    { id: "browser", name: "Yurumi Browser", k: "桜", c: "#e8213f", repo: "yurumi-browser-releases", img: "img/browser.webp", os: ["win", "mac", "linux"], text: "Свой браузер с красной темой и конструктором тем: фото, гифки и видео на фоне.", tags: ["Браузер", "Темы"] },
+    { id: "clicker", name: "Yurumi Авто кликер", k: "押", c: "#ff8a3d", feed: "clicker.json", files: { win: "files/Yurumi-Auto-Clicker-Windows.exe", macarm: "files/Yurumi-Auto-Clicker-macOS.zip", linux: "https://github.com/aifrutmedia/yurumi-autoclicker-releases/releases/download/autoclicker-1.1.1/Yurumi-Auto-Clicker-1.1.1-Linux.tar.gz" }, img: "img/clicker.webp", os: ["win", "mac", "linux"], text: "Автокликер для любых программ на Windows, macOS и Linux. Старт и стоп — F6.", tags: ["Утилита", "F6"] },
+    { id: "rumi", name: "Rumi", k: "友", c: "#e0162b", img: "img/rumi.webp", text: "Своя соцсеть в японском стиле: лента без рекламы, личка, группы, звонки и голосовые.", tags: ["Соцсеть", "Без рекламы"], link: "https://rumi-net.pages.dev", label: "Открыть Rumi" }
+  ];
+
+  const OS = { win: "Windows", mac: "macOS", linux: "Linux" };
+
+  const MODS_REPO = "yurumi-mods";
+  const mods = [
+    { id: "carissa", name: "Carissa", prefix: "carissa-", img: "img/carissa.webp", k: "血", c: "#e8213f", bg: "radial-gradient(80% 90% at 70% 30%,#6b0f22,#1d0c0f 70%)", text: "Вампирша-компаньон. Сначала пугает и может напасть, а если подружиться — ходит рядом, болтает и защищает мечом. Цветок для разговора, подарки и шкала отношений.", tags: ["Forge 1.20.1", "Хоррор → Любовь", "5 концовок"] },
+    { id: "ceris", name: "Matriarch Ceris", prefix: "ceris-", img: "img/ceris.webp", k: "終", c: "#b06cff", bg: "radial-gradient(80% 90% at 70% 30%,#3d1a6b,#12060e 70%)", text: "Королева Энда — серьёзная и холодная. Познакомься, докажи силу в бою и стань ближе: от незнакомца до романтики. Лучший подарок — кристалл Энда.", tags: ["Forge 1.20.1", "Симулятор отношений", "Кристалл Энда"] }
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+  const ua = navigator.userAgent;
+  const isPhone = /Android|iPhone|iPad|iPod/i.test(ua);
+  const myOS = isPhone ? "" : /Windows/i.test(ua) ? "win" : /Mac/i.test(ua) ? "mac" : /Linux|X11/i.test(ua) ? "linux" : "";
+
+  const MON = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+  const day = d => { const [y, m, n] = d.split("-").map(Number); return `${n} ${MON[m - 1]} ${y}`; };
+  const localDay = t => { const d = new Date(t); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(v => String(v).padStart(2, "0")).join("-"); };
+  const news = { posts: [], auto: [], failed: false };
+  const newsOf = id => {
+    const known = new Set(news.posts.flatMap(p => p.tag || []));
+    return [...news.posts, ...news.auto.filter(p => !known.has(p.tag))].filter(p => [].concat(p.project).includes(id)).sort((a, b) => b.date.localeCompare(a.date));
+  };
+  const newsHtml = id => newsOf(id).map(p => `<article class="nw" id="n-${esc(p.id)}">
+      ${/^img\/[\w-]+\.(webp|svg|png)$/.test(p.img || "") ? `<img src="${p.img}" alt="">` : ""}
+      <time datetime="${esc(p.date)}">${esc(day(p.date))}</time><h3>${esc(p.title)}</h3>
+      ${p.text ? `<p>${esc(p.text)}</p>` : ""}${p.list && p.list.length ? `<ul>${p.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</article>`).join("")
+    || `<p class="nempty">${news.failed ? "Новости не загрузились. Обнови страницу." : "Новостей пока нет."}</p>`;
+  const fresh = localDay(Date.now() - 7 * 864e5);
+  const drawNews = () => {
+    for (const b of document.querySelectorAll('.info[data-open="news"]')) {
+      const top = newsOf(b.dataset.desc)[0], hot = !!top && top.date >= fresh;
+      b.classList.toggle("new", hot);
+      b.title = hot ? "Есть свежая новость" : "";
+    }
+    if (view.id && view.tab === "news" && document.getElementById("desc").open) document.getElementById("descBody").innerHTML = newsHtml(view.id);
+  };
+  const view = { id: "", tab: "desc" };
+  const plain = t => t.replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/<[^>]+>/g, "").replace(/[*_`#]+/g, "").trim();
+  const addRelease = (project, name, ver, rel) => {
+    const list = [], text = [];
+    for (const l of (/^\s*\|/m.test(rel.body) ? "" : rel.body || "").split(/\r?\n/)) {
+      const t = plain(l.replace(/^\s*[-*•]\s+/, ""));
+      if (!t || /^full changelog/i.test(t)) continue;
+      if (/^\s*[-*•]\s+/.test(l)) list.push(t); else if (!/^\s*#/.test(l)) text.push(t);
+    }
+    const cut = text.join("\n");
+    news.auto.push({ id: "r-" + String(rel.tag_name).replace(/[^\w.-]/g, ""), tag: rel.tag_name, date: localDay(rel.published_at), project, title: `${name} ${ver}`, text: cut.length > 260 ? cut.slice(0, 257).trimEnd() + "…" : cut || (list.length ? "" : "Вышла новая версия. Скачать её можно на этой странице."), list: list.slice(0, 6) });
+    drawNews();
+  };
+  fetch("news.json", { cache: "no-cache" })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(p => { news.posts = p.filter(x => x && /^\d{4}-\d\d-\d\d$/.test(x.date)); })
+    .catch(() => { news.failed = true; })
+    .finally(() => {
+      drawNews();
+      const p = /^#n-[\w.-]+$/.test(location.hash) && news.posts.find(x => "#n-" + x.id === location.hash);
+      if (p) { openDesc([].concat(p.project)[0], "news"); document.getElementById("n-" + p.id)?.scrollIntoView(); }
+    });
+
+  const releasesUrl = p => `https://github.com/${GH}/${p.repo}/releases/latest`;
+
+  const osOf = name => {
+    const n = name.toLowerCase();
+    if (/\.(blockmap|yml|yaml|sig|sha256|txt)$/.test(n)) return "";
+    if (/\.(exe|msi)$/.test(n) || /win/.test(n)) return "win";
+    if (/\.(dmg|pkg)$/.test(n) || /mac|darwin|osx/.test(n)) return "mac";
+    if (/\.(appimage|deb|rpm|snap|flatpak)$/.test(n) || /\.tar\.(gz|xz)$/.test(n) || /linux/.test(n)) return "linux";
+    return "";
+  };
+
+  const mb = b => b < 1048576 ? Math.max(1, Math.round(b / 1024)) + " КБ" : (b / 1048576).toFixed(b < 10485760 ? 1 : 0) + " МБ";
+
+  const own = (p, sizes = {}) => p.files && Object.fromEntries(Object.entries(p.files).map(([k, url]) => [k, { url, size: sizes[k] }]));
+
+  const dlButtons = (p, files = own(p)) => p.os.flatMap(o => {
+    if (o !== "mac" || !files) return [[o, OS[o], o]];
+    if (files.macarm && files.mac) return [["macarm", "macOS · M1–M4", "mac"], ["mac", "macOS · Intel", ""]];
+    if (files.macarm) return [["macarm", OS.mac, "mac"]];
+    return [[o, OS[o], o]];
+  }).map(([key, label, hl]) => {
+    const f = files && files[key];
+    const href = f ? f.url : releasesUrl(p);
+    const info = f ? f.size ? mb(f.size) : "Скачать" : "GitHub";
+    return `<a class="dl${hl && hl === myOS ? " mine" : ""}" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}<small>${esc(info)}</small></a>`;
+  }).join("");
+
+  const acts = id => `<div class="acts"><button class="info" type="button" data-desc="${id}" data-open="desc">Описание</button><button class="info" type="button" data-desc="${id}" data-open="news">Новости</button></div>`;
+
+  const card = p => `
+    <article class="pj" style="--c:${p.c}" id="p-${p.id}">
+      ${p.img
+        ? `<div class="cover"><img class="bg" src="${p.img}" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="${p.img}" alt="${esc(p.name)}" loading="lazy">${p.repo || p.feed ? '<span class="ver" data-ver>…</span>' : p.soon ? `<span class="ver">${esc(p.soon)}</span>` : ""}</div>`
+        : `<div class="cover art"><b aria-hidden="true">${p.k}</b><img src="img/avatar.webp" alt="" width="56" height="56"></div>`}
+      <h3>${esc(p.name)}</h3>
+      <p>${esc(p.text)}</p>
+      <div class="tags">${p.tags.map(t => `<b>${esc(t)}</b>`).join("")}</div>
+      ${p.repo || p.feed
+        ? `<div class="dls" data-dls>${dlButtons(p)}</div><div class="links">${p.feed ? "" : `<a class="more" href="${esc(releasesUrl(p))}" target="_blank" rel="noopener">Все версии →</a>`}${acts(p.id)}</div>`
+        : p.soon ? `<div class="dls" data-dls><span class="dl wait">Скачать можно будет после тестов</span></div><div class="links">${acts(p.id)}</div>`
+        : `<div class="dls" data-dls><a class="dl mine" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.label)}<small>↗</small></a></div><div class="links">${acts(p.id)}</div>`}
+    </article>`;
+
+  const drawSocials = () => {
+    document.getElementById("soc").innerHTML = socials.map(s => {
+      const inner = `<i style="--c:${s.c}${s.g ? ";--g:" + s.g : ""}" aria-hidden="true"><svg viewBox="0 0 640 640"><path d="${ICONS[s.icon]}"/></svg></i><b class="wm" aria-hidden="true">${s.k}</b><div><h3>${esc(s.name)}</h3><span>${s.url ? esc(s.note) : "Скоро"}</span></div><em>${s.url ? "↗" : ""}</em>`;
+      return s.url
+        ? `<a class="card" style="--c:${s.c}" href="${esc(s.url)}" target="_blank" rel="noopener">${inner}</a>`
+        : `<div class="card soon" style="--c:${s.c}">${inner}</div>`;
+    }).join("");
+  };
+  drawSocials();
+
+  const dlg = document.getElementById("desc");
+  const showTab = tab => {
+    view.tab = tab;
+    for (const b of dlg.querySelectorAll("[data-tab]")) { const on = b.dataset.tab === tab; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; }
+    const body = document.getElementById("descBody");
+    body.setAttribute("aria-labelledby", tab === "news" ? "tabNews" : "tabDesc");
+    body.innerHTML = tab === "news" ? newsHtml(view.id) : DESC[view.id];
+    body.scrollTop = 0;
+  };
+  const openDesc = (id, tab = "desc") => {
+    const p = projects.find(x => x.id === id) || mods.find(x => x.id === id);
+    if (!p || !DESC[id]) return;
+    view.id = id;
+    dlg.style.setProperty("--c", p.c);
+    document.getElementById("descTitle").textContent = p.name;
+    const src = document.querySelector(`#p-${id} [data-dls], #m-${id} [data-dls]`);
+    document.getElementById("descDls").innerHTML = src ? src.innerHTML : "";
+    if (!dlg.open) dlg.showModal();
+    showTab(tab);
+  };
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-desc]");
+    if (b) openDesc(b.dataset.desc, b.dataset.open);
+  });
+  dlg.querySelector(".dtabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) showTab(b.dataset.tab); });
+  dlg.querySelector(".dtabs").addEventListener("keydown", e => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    showTab(view.tab === "news" ? "desc" : "news");
+    dlg.querySelector('[aria-selected="true"]').focus();
+  });
+  dlg.querySelector(".dclose").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+  fetch("links.json", { cache: "no-cache" })
+    .then(r => r.ok ? r.json() : null)
+    .then(links => {
+      if (!links) return;
+      for (const s of socials) {
+        const u = links[s.name];
+        if (typeof u === "string" && /^https:\/\//.test(u)) s.url = u;
+      }
+      drawSocials();
+    })
+    .catch(() => {});
+
+  document.getElementById("pro").innerHTML = projects.map(card).join("");
+
+  document.getElementById("note").textContent = isPhone
+    ? "Программы Yurumi работают на компьютере. Открой этот сайт на ПК, чтобы скачать."
+    : "Windows может предупредить о неизвестном издателе — нажми «Подробнее» → «Выполнить в любом случае».";
+
+  const loadRelease = async p => {
+    const box = document.querySelector(`#p-${p.id}`);
+    const ver = box.querySelector("[data-ver]");
+    try {
+      const r = await fetch(`https://api.github.com/repos/${GH}/${p.repo}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } });
+      if (!r.ok) throw new Error(r.status);
+      const rel = await r.json();
+      const files = {};
+      for (const a of rel.assets || []) {
+        let o = osOf(a.name);
+        if (o === "mac" && /arm64|aarch64/i.test(a.name)) o = "macarm";
+        if (o && (!files[o] || a.size > files[o].size)) files[o] = { url: a.browser_download_url, size: a.size };
+      }
+      ver.textContent = rel.tag_name || "последняя";
+      if (rel.tag_name && rel.published_at) addRelease(p.id, p.name, rel.tag_name.replace(/^.*?(\d+\.)/, "$1"), rel);
+      box.querySelector("[data-dls]").innerHTML = dlButtons(p, files);
+    } catch {
+      ver.textContent = "последняя";
+    }
+  };
+
+  drawNews();
+  projects.filter(p => p.repo).forEach(loadRelease);
+
+  projects.filter(p => p.feed).forEach(async p => {
+    const box = document.getElementById("p-" + p.id);
+    try {
+      const v = await (await fetch(p.feed, { cache: "no-cache" })).json();
+      box.querySelector("[data-ver]").textContent = "v" + v.version;
+      box.querySelector("[data-dls]").innerHTML = dlButtons(p, own(p, v.sizes));
+    } catch {
+      box.querySelector("[data-ver]").textContent = "последняя";
+    }
+  });
+
+  const modsUrl = `https://github.com/${GH}/${MODS_REPO}/releases`;
+  document.getElementById("modlist").innerHTML = mods.map(m => `
+    <article class="pj" style="--c:${m.c}" id="m-${m.id}">
+      ${m.img
+        ? `<div class="cover"><img class="bg" src="${m.img}" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="${m.img}" alt="${esc(m.name)}" loading="lazy"><span class="ver" data-ver>…</span></div>`
+        : `<div class="cover art mod" style="background:${m.bg}"><b aria-hidden="true">${m.k}</b><img src="img/avatar.webp" alt="" width="56" height="56"><span class="ver mod-ver" data-ver>…</span></div>`}
+      <h3>${esc(m.name)}</h3>
+      <p>${esc(m.text)}</p>
+      <div class="tags">${m.tags.map(t => `<b>${esc(t)}</b>`).join("")}</div>
+      <div class="dls" data-dls><a class="dl mine" data-dl href="${esc(modsUrl)}" target="_blank" rel="noopener">Скачать .jar<small>GitHub</small></a></div>
+      <div class="links"><a class="more" href="${esc(modsUrl)}" target="_blank" rel="noopener">Все версии →</a>${acts(m.id)}</div>
+    </article>`).join("");
+
+  fetch(`https://api.github.com/repos/${GH}/${MODS_REPO}/releases?per_page=50`, { headers: { Accept: "application/vnd.github+json" } })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(list => {
+      for (const m of mods) {
+        const box = document.getElementById(`m-${m.id}`);
+        const rel = list.filter(r => !r.draft && !r.prerelease && (r.tag_name || "").startsWith(m.prefix))
+          .sort((a, b) => new Date(b.published_at) - new Date(a.published_at))[0];
+        const ver = box.querySelector("[data-ver]");
+        if (!rel) { ver.textContent = "скоро"; continue; }
+        ver.textContent = "v" + rel.tag_name.slice(m.prefix.length);
+        addRelease(m.id, m.name, rel.tag_name.slice(m.prefix.length), rel);
+        const jar = (rel.assets || []).find(a => /\.jar$/i.test(a.name));
+        if (jar) {
+          const a = box.querySelector("[data-dl]");
+          a.href = jar.browser_download_url;
+          a.querySelector("small").textContent = mb(jar.size);
+        }
+      }
+    })
+    .catch(() => document.querySelectorAll("#modlist [data-ver]").forEach(v => v.textContent = "последняя"));
+
+  const track = document.getElementById("track");
+  const dots = [...document.querySelectorAll("#dots i")];
+  const slides = track.children.length;
+  let cur = 0;
+  const go = i => {
+    cur = (i + slides) % slides;
+    track.scrollTo({ left: track.clientWidth * cur, behavior: "smooth" });
+  };
+  track.addEventListener("scroll", () => {
+    const i = Math.round(track.scrollLeft / track.clientWidth);
+    dots.forEach((d, n) => d.classList.toggle("on", n === i));
+    cur = i;
+  }, { passive: true });
+  document.getElementById("prev").addEventListener("click", () => { go(cur - 1); hold(); });
+  document.getElementById("next").addEventListener("click", () => { go(cur + 1); hold(); });
+  track.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { go(cur + 1); hold(); }
+    if (e.key === "ArrowLeft") { go(cur - 1); hold(); }
+  });
+  let timer = null;
+  const start = () => { timer = setInterval(() => go(cur + 1), 5000); };
+  const hold = () => { clearInterval(timer); start(); };
+  track.addEventListener("pointerdown", hold);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) start();
+
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const pbox = document.getElementById("petals");
+    let html = "";
+    for (let i = 0; i < 22; i++) {
+      const left = Math.random() * 100, dur = 9 + Math.random() * 10, delay = -Math.random() * 18;
+      const dx = (Math.random() * 200 - 60).toFixed(0) + "px", sc = (0.6 + Math.random() * 0.8).toFixed(2);
+      html += `<div class="petal" style="left:${left}%;animation-duration:${dur}s;animation-delay:${delay}s;--dx:${dx};scale:${sc}"></div>`;
+    }
+    pbox.innerHTML = html;
+  }
+}
+</script>
+</body>
+</html>
