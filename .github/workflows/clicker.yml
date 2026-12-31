@@ -1,0 +1,178 @@
+name: Build Yurumi Auto Clicker
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/clicker-build']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - os: windows-latest
+            target: windows
+          - os: ubuntu-22.04
+            target: linux
+          - os: macos-latest
+            target: macos
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Check the source key
+        shell: bash
+        env:
+          SOURCE_TOKEN: ${{ secrets.SOURCE_TOKEN }}
+        run: |
+          if [ -z "$SOURCE_TOKEN" ]; then
+            echo "::error::SOURCE_TOKEN secret is not set"
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          repository: aifrutmedia/yurumi-autoclicker
+          token: ${{ secrets.SOURCE_TOKEN }}
+          path: source
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: System packages (Linux)
+        if: matrix.target == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y tk-dev libx11-dev libxtst6 xvfb xz-utils
+
+      - name: Dependencies
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip pyinstaller pypresence pillow
+          if [ "${{ matrix.target }}" != "windows" ]; then python -m pip install pynput certifi; fi
+          python -c "import tkinter; tkinter.Tcl(); print('tk', tkinter.TkVersion)"
+          echo "VER=$(tr -d '[:space:]' < source/VERSION)" >> "$GITHUB_ENV"
+
+      - name: Build (Windows)
+        if: matrix.target == 'windows'
+        shell: bash
+        working-directory: source
+        run: |
+          python -m PyInstaller --onefile --noconsole --log-level WARN \
+            --name "Yurumi-Auto-Clicker-$VER" \
+            --icon src/icon.ico \
+            --add-data "src/icon.ico;." \
+            src/yurumi_autoclicker.pyw
+          python test/test_update.py "dist/Yurumi-Auto-Clicker-$VER.exe"
+          mkdir -p ../out && cp "dist/Yurumi-Auto-Clicker-$VER.exe" ../out/Yurumi-Auto-Clicker-Windows.exe
+
+      - name: Build (Linux)
+        if: matrix.target == 'linux'
+        working-directory: source
+        run: |
+          xvfb-run -a python -m PyInstaller --onedir --noconfirm --log-level WARN \
+            --name yurumi-autoclicker \
+            --hidden-import pynput.keyboard._xorg \
+            --hidden-import pynput.mouse._xorg \
+            --hidden-import pynput._util.xorg \
+            --hidden-import pynput._util.xorg_keysyms \
+            --add-data "src/icon.png:." \
+            src/yurumi_autoclicker.pyw
+          YURUMI_SELFTEST=3000 xvfb-run -a -s "-screen 0 1280x900x24 +extension RECORD" ./dist/yurumi-autoclicker/yurumi-autoclicker | tee selftest.log
+          grep -q "backend: ok" selftest.log
+          python test/test_update.py
+          mkdir -p pkg
+          cp -r dist/yurumi-autoclicker pkg/Yurumi-Auto-Clicker
+          cp src/icon.png pkg/Yurumi-Auto-Clicker/
+          printf '[Desktop Entry]\nType=Application\nName=Yurumi Auto Clicker\nExec=yurumi-autoclicker\nIcon=yurumi-autoclicker\nCategories=Utility;\n' > pkg/Yurumi-Auto-Clicker/yurumi-autoclicker.desktop
+          mkdir -p ../out
+          XZ_OPT=-9e tar -cJf ../out/Yurumi-Auto-Clicker-Linux.tar.xz -C pkg Yurumi-Auto-Clicker
+          ls -la ../out
+          [ "$(stat -c %s ../out/Yurumi-Auto-Clicker-Linux.tar.xz)" -lt 26214400 ] || { echo "::error::Linux archive is over 25 MB"; exit 1; }
+
+      - name: Build (macOS)
+        if: matrix.target == 'macos'
+        working-directory: source
+        run: |
+          python -m PyInstaller --windowed --noconfirm --log-level WARN \
+            --name "Yurumi Auto Clicker" \
+            --icon src/icon.png \
+            --osx-bundle-identifier com.yurumi.autoclicker \
+            --hidden-import pynput.keyboard._darwin \
+            --hidden-import pynput.mouse._darwin \
+            --hidden-import pynput._util.darwin \
+            --hidden-import pynput._util.darwin_vks \
+            --add-data "src/icon.png:." \
+            src/yurumi_autoclicker.pyw
+          codesign --force --deep --sign - "dist/Yurumi Auto Clicker.app"
+          mkdir -p ../out
+          ditto -c -k --keepParent "dist/Yurumi Auto Clicker.app" ../out/Yurumi-Auto-Clicker-macOS.zip
+          [ "$(stat -f %z ../out/Yurumi-Auto-Clicker-macOS.zip)" -lt 26214400 ] || { echo "::error::macOS archive is over 25 MB"; exit 1; }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-${{ matrix.target }}
+          path: out/*
+          retention-days: 3
+
+      - name: Version
+        if: matrix.target == 'linux'
+        run: echo "$VER" > version.txt
+
+      - uses: actions/upload-artifact@v4
+        if: matrix.target == 'linux'
+        with:
+          name: version
+          path: version.txt
+          retention-days: 3
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: site
+      cancel-in-progress: false
+    env:
+      CLOUDFLARE_ACCOUNT_ID: f7894fc92838ca5fcdbe097506bae76a
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+
+      - name: Put the clicker on the site
+        run: |
+          mkdir -p site/files
+          cp out/Yurumi-Auto-Clicker-Windows.exe out/Yurumi-Auto-Clicker-macOS.zip out/Yurumi-Auto-Clicker-Linux.tar.xz site/files/
+          python3 - <<'EOF'
+          import datetime, hashlib, json, os
+          files = {"win": "Yurumi-Auto-Clicker-Windows.exe", "macarm": "Yurumi-Auto-Clicker-macOS.zip", "linux": "Yurumi-Auto-Clicker-Linux.tar.xz"}
+          info = {"version": open("out/version.txt").read().strip(), "date": datetime.date.today().isoformat(), "files": files, "sizes": {}, "hash": {}}
+          for key, name in files.items():
+              body = open("site/files/" + name, "rb").read()
+              info["sizes"][key] = len(body)
+              info["hash"][key] = hashlib.sha256(body).hexdigest()
+          info["size"] = info["sizes"]["win"]
+          json.dump(info, open("site/clicker.json", "w"))
+          print(info)
+          EOF
+
+      - name: Collect the other programs
+        env:
+          CLICKER_FRESH: '1'
+        run: python3 .github/scripts/build_site.py
+
+      - name: Publish
+        run: npx --yes wrangler@4 pages deploy site --project-name yurumi --branch main --commit-dirty=true
+
+      - name: Check the live site
+        run: |
+          sleep 20
+          for n in cut clicker; do curl -fsS "https://yurumi.pages.dev/$n.json" | cmp - "site/$n.json"; done
+          for f in site/files/*; do curl -fsS "https://yurumi.pages.dev/files/$(basename "$f")" | cmp - "$f"; done
+          echo "site ok"

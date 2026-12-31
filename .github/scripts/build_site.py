@@ -40,26 +40,36 @@ for key, name in CUT.items():
 with open("site/cut.json", "wb") as out:
     out.write(raw)
 
-release = json.loads(subprocess.check_output(["gh", "api", f"repos/{CLICKER_REPO}/releases/latest"]))
-version = release["tag_name"].removeprefix("autoclicker-")
-assets = {a["name"]: a for a in release["assets"]}
-info = {"version": version, "date": release["published_at"][:10], "sizes": {}, "hash": {}}
-for key, (name, end) in CLICKER.items():
-    asset = assets[f"Yurumi-Auto-Clicker-{version}{end}"]
-    digest = asset["digest"].removeprefix("sha256:")
-    save(name, get(asset["browser_download_url"]), digest)
-    info["sizes"][key], info["hash"][key] = asset["size"], digest
-linux = assets[f"Yurumi-Auto-Clicker-{version}-Linux.tar.gz"]
-info["sizes"]["linux"], info["hash"]["linux"] = linux["size"], linux["digest"].removeprefix("sha256:")
-info["size"] = info["sizes"]["win"]
-with open("site/clicker.json", "w") as out:
-    json.dump(info, out)
+if os.environ.get("CLICKER_FRESH"):
+    clicker = json.load(open("site/clicker.json"))
+else:
+    raw = get(LIVE + "/clicker.json")
+    clicker = json.loads(raw)
+    if "files" in clicker:
+        for key, name in clicker["files"].items():
+            save(name, get(f"{LIVE}/files/{name}"), clicker["hash"][key])
+        with open("site/clicker.json", "wb") as out:
+            out.write(raw)
+    else:
+        release = json.loads(subprocess.check_output(["gh", "api", f"repos/{CLICKER_REPO}/releases/latest"]))
+        version = release["tag_name"].removeprefix("autoclicker-")
+        assets = {a["name"]: a for a in release["assets"]}
+        clicker = {"version": version, "date": release["published_at"][:10], "sizes": {}, "hash": {}}
+        for key, (name, end) in CLICKER.items():
+            asset = assets[f"Yurumi-Auto-Clicker-{version}{end}"]
+            digest = asset["digest"].removeprefix("sha256:")
+            save(name, get(asset["browser_download_url"]), digest)
+            clicker["sizes"][key], clicker["hash"][key] = asset["size"], digest
+        clicker["size"] = clicker["sizes"]["win"]
+        with open("site/clicker.json", "w") as out:
+            json.dump(clicker, out)
 
-page = open("site/index.html", encoding="utf-8").read()
-page, count = re.subn(r"autoclicker-[\d.]+/Yurumi-Auto-Clicker-[\d.]+-Linux", f"autoclicker-{version}/Yurumi-Auto-Clicker-{version}-Linux", page)
-if count != 1:
-    raise SystemExit("linux link not found")
-open("site/index.html", "w", encoding="utf-8").write(page)
+if "files" in clicker:
+    page = open("site/index.html", encoding="utf-8").read()
+    page, count = re.subn(r'linux: "[^"]*Auto-Clicker[^"]*"', f'linux: "files/{clicker["files"]["linux"]}"', page)
+    if count != 1:
+        raise SystemExit("clicker linux link not found")
+    open("site/index.html", "w", encoding="utf-8").write(page)
 
 api = f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CLOUDFLARE_ACCOUNT_ID']}/pages/projects/yurumi"
 auth = {"Authorization": "Bearer " + os.environ["CLOUDFLARE_API_TOKEN"]}
