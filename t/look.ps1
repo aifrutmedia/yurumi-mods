@@ -1,10 +1,17 @@
-function say($m){ Write-Host "RES live $m" }
-function ver(){ try { (Invoke-RestMethod http://127.0.0.1:47321/update).version } catch { 'off' } }
+@'
+Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+$f=New-Object Windows.Forms.Form; $f.Text='YurumiModelTest'; $f.StartPosition='Manual'; $f.Left=520; $f.Top=320; $f.Width=460; $f.Height=420; $f.BackColor=[Drawing.Color]::FromArgb(0,255,0)
+$script:n=0; $f.Add_Paint({ param($s,$e) $script:n=($script:n+4)%40; $e.Graphics.FillEllipse([Drawing.Brushes]::MediumPurple,140,(60+$script:n),160,160); $e.Graphics.FillRectangle([Drawing.Brushes]::White,150,(210+$script:n),140,300) })
+$t=New-Object Windows.Forms.Timer; $t.Interval=60; $t.Add_Tick({ $f.Invalidate() }); $t.Start(); [Windows.Forms.Application]::Run($f)
+'@ | Set-Content form.ps1
+Start-Process powershell -ArgumentList '-ExecutionPolicy','Bypass','-File',"$pwd\form.ps1"; Start-Sleep 5
+Start-Process notepad; Start-Process node -ArgumentList 't\srv.js' -WindowStyle Hidden; Start-Sleep 2
 $env:YURUMI_CUT_DEBUG='1'; $env:YURUMI_CUT_ARGS='--remote-debugging-port=9333 --remote-allow-origins=* --enable-unsafe-swiftshader'
-$exe="$env:LOCALAPPDATA\Programs\Yurumi Cut\Yurumi Cut.exe"
-Start-Process t\prev.exe -ArgumentList '--install'; Start-Sleep 8; say "before $(ver)"
-node t\upd.js; Start-Sleep 14
-say "after $(ver) same file $((Get-FileHash $exe).Hash.ToLower().Substring(0,16))"
-$j=Invoke-RestMethod https://yurumi.pages.dev/cut.json; say "site $($j.version) $($j.hash.win.Substring(0,16))"
-foreach($k in @(@('macarm','Yurumi-Cut-macOS-M1.zip'),@('mac','Yurumi-Cut-macOS-Intel.zip'),@('linux','Yurumi-Cut-Linux.tar.gz'))){ curl.exe -sfL "https://yurumi.pages.dev/files/$($k[1])" -o x; say "$($k[1]) $((Get-FileHash x).Hash.ToLower() -eq $j.hash.($k[0]))" }
+Start-Process t\new.exe -ArgumentList '--install'; Start-Sleep 12
+node t\nat.js
+(Get-Process 'Yurumi Cut').CloseMainWindow() | Out-Null; Start-Sleep 11
+Get-Content "$env:LOCALAPPDATA\YurumiCut\log.txt" | % { Write-Host "RES log $_" }
+Write-Host "RES left $((Get-Process 'Yurumi Cut' -ErrorAction SilentlyContinue | Measure-Object).Count)"
+Start-Process "$env:LOCALAPPDATA\Programs\Yurumi Cut\Yurumi Cut.exe"; Start-Sleep 9; node t\nat.js again
+Get-Content "$env:LOCALAPPDATA\YurumiCut\log.txt" | % { Write-Host "RES log2 $_" }
 exit 0
