@@ -1,0 +1,191 @@
+﻿SCREEN 1024x768 build 10.0.26100.0
+EXPLORER 1 tray=True area=0,0,1024,720
+START procs=5200:32MB/20MBpriv 8728:9MB/13MBpriv tray=False area=0,0,1024,706
+beam vis=True 0,706,1024,768
+CLOCK clock vis=True 252,69,772,239
+SUNLOOP ok 8 of 8
+SUN start vis=True 204,120,820,716 fg=YurumiShell | start
+ENTER start vis=False 204,120,820,716 fg=Notepad | Untitled - Notepad
+MAX fg=Notepad | Untitled - Notepad -8,-8,1032,714
+AREA 0,0,1024,706
+TOPMOST True
+PEEK1 peek vis=True 0,484,304,716
+PEEK2 peek vis=True 0,484,304,716
+PEEKSTAY peek vis=True 0,484,304,716
+PEEKMIN peek vis=False 0,484,304,716 fg=Notepad | Untitled - Notepad
+PEEKGONE peek vis=False 0,484,304,716
+FILES files vis=False 0,0,0,0 Файлы vis=True 54,45,970,661 fg=YurumiShell | Файлы
+FILESMAX Файлы vis=True 0,0,1024,706
+FILESBACK Файлы vis=True 54,45,970,661
+WINKEY start vis=True 204,120,820,716 fg=YurumiShell | start
+SETTINGS Параметры vis=True 144,85,880,621
+SHORT beam vis=True 42,706,982,768
+BIG beam vis=True 42,692,982,768 area=0,0,1024,692
+WIDE beam vis=True 0,706,1024,768 area=0,0,1024,706
+MONITOR Монитор vis=True 264,75,760,631
+CPU20s 0.141 mem=5200:71MB/46MBpriv 8728:9MB/13MBpriv
+CRASH kill 5200
+AFTERKILL tray=True
+RESPAWN procs=2484:32MB/19MBpriv 8728:9MB/13MBpriv tray=False beam vis=True 0,706,1024,768
+QUIT procs= tray=True area=0,0,1024,720
+=== OS ===
+URL ok
+ITEMS 25: ads bing widgets copilot telemetry game power effects edge delivery background theme wallpaper lock cursors sounds taskbar shell steam discord obs browser vizual app:Microsoft.WindowsFeedbackHub run:HKLM:AzureArcSetup
+DEFAULT ads bing copilot telemetry game power effects edge delivery theme wallpaper lock cursors sounds taskbar shell app:Microsoft.WindowsFeedbackHub
+: hi
+data: {"kind":"step","text":"Создаю точку восстановления"}
+data: {"kind":"bad","text":"Точка восстановления: Enable-ComputerRestore : This functionality is not supported on this operating system."}
+data: {"kind":"done","text":"nopoint"}
+data: {"kind":"step","text":"1 из 17: Реклама и «советы»"}
+data: {"kind":"ok","text":"Реклама и «советы»"}
+data: {"kind":"step","text":"2 из 17: Интернет в поиске Пуска"}
+data: {"kind":"ok","text":"Интернет в поиске Пуска"}
+data: {"kind":"step","text":"3 из 17: Copilot и Recall"}
+data: {"kind":"ok","text":"Copilot и Recall"}
+data: {"kind":"step","text":"4 из 17: Телеметрия"}
+data: {"kind":"ok","text":"Телеметрия"}
+data: {"kind":"step","text":"5 из 17: Игровой режим"}
+data: {"kind":"ok","text":"Игровой режим"}
+data: {"kind":"step","text":"6 из 17: Питание на максимум"}
+data: {"kind":"ok","text":"Питание на максимум"}
+data: {"kind":"step","text":"7 из 17: Лёгкие эффекты"}
+data: {"kind":"ok","text":"Лёгкие эффекты"}
+data: {"kind":"step","text":"8 из 17: Edge не висит в фоне"}
+data: {"kind":"ok","text":"Edge не висит в фоне"}
+data: {"kind":"step","text":"9 из 17: Не раздавать обновления"}
+data: {"kind":"ok","text":"Не раздавать обновления"}
+data: {"kind":"step","text":"10 из 17: Красная тёмная тема"}
+data: {"kind":"ok","text":"Красная тёмная тема"}
+data: {"kind":"step","text":"11 из 17: Обои Yurumi"}
+data: {"kind":"ok","text":"Обои Yurumi"}
+data: {"kind":"step","text":"12 из 17: Экран блокировки"}
+data: {"kind":"ok","text":"Экран блокировки"}
+data: {"kind":"step","text":"13 из 17: Курсоры"}
+data: {"kind":"ok","text":"Курсоры"}
+data: {"kind":"step","text":"14 из 17: Звуки"}
+data: {"kind":"ok","text":"Звуки"}
+data: {"kind":"step","text":"15 из 17: Чистая панель задач"}
+data: {"kind":"ok","text":"Чистая панель задач"}
+data: {"kind":"step","text":"16 из 17: Центр отзывов"}
+data: {"kind":"ok","text":"Центр отзывов"}
+data: {"kind":"step","text":"17 из 17: Рабочий стол Yurumi"}
+data: {"kind":"ok","text":"Рабочий стол Yurumi"}
+data: {"kind":"done","text":"applied"}
+NOTDONE power background run:HKLM:AzureArcSetup undo=True
+FILE arrow.cur 68966
+FILE backup.json 12858
+FILE connect.wav 88264
+FILE disconnect.wav 88264
+FILE hand.cur 68966
+FILE ibeam.cur 68966
+FILE lockscreen.jpg 419534
+FILE no.cur 68966
+FILE note.wav 61802
+FILE notify.wav 97966
+FILE size_all.cur 68966
+FILE size_nesw.cur 68966
+FILE size_ns.cur 68966
+FILE size_nwse.cur 68966
+FILE size_we.cur 68966
+FILE wallpaper.jpg 470875
+FILE warn.wav 88264
+FILE YurumiShell.exe 3392000
+SHELL procs=6324:9MB/13MBpriv 8288:31MB/20MBpriv tray=False beam vis=True 0,706,1024,768 start vis=False 0,0,10,10
+AUTO "C:\Program Files\YurumiOS\YurumiShell.exe"
+data: {"kind":"step","text":"Возвращаю Microsoft.WindowsFeedbackHub"}
+data: {"kind":"ok","text":"Возвращено настроек: 70"}
+data: {"kind":"done","text":"undone"}
+UNDONE procs= tray=True auto=False
+REGDIFF 436
+=>     state    REG_DWORD    0x1
+=>     failed_count    REG_DWORD    0x0
+=>     version    REG_SZ    159.0.4402.55
+=>     extensions.install.initiallist    REG_SZ    AEB3E335E4F3514C2D463F652F802327BABA24CA68D101EAA7F42A330F4B7070
+=>     extensions.install.initialprovidername    REG_SZ    4C2FBA276B06E6736CE886061A1FECFF31C9CDFDCFFCFA76AB22FCE0BE882FB2
+=>     schedule_to_flush_to_disk    REG_SZ    A13F5184F796B50988D188B4F5B95AB78D6E81CCFBAB78E62B8BD61FB3964A24
+=>     admccjkmockfdflocgggjfgdacdodkdf    REG_SZ    1FEDCBC389D455F21E4A66EBA771549C8D52EBCCE6850524FBDB8CA9B906F6DE
+=>     ghbmnnjooekpmoecnnnilnnbdlolhkhi    REG_SZ    430902F75220D6739DB29B1111DC90977A379A9F28DCF1139851CA4A5B39E137
+=>     jmjflgjpcpepeafmmgdpfkogkghcpiha    REG_SZ    BF7AB6509AE067390506FD7B71281AFC064727F9179396C413C6EA01EFC6226D
+=>     ndcpkimcihhghdcddljkfmmjccdmcmof    REG_SZ    ECDF541A2465A3C902287DA032E76F0350D879205438889E32C9C41F0541F2D0
+=>     nkeimhogjdpnpccoofpliimaahmaaome    REG_SZ    83434DFDA4189B70BAA149B7EB62F2927A52042307C0C3AB2084535FEC0E8458
+=>     EnhancedLinkOpeningDefault    REG_SZ    Default
+=>     ShortcutName    REG_SZ    Profile 1
+=>     ProfileErrorState    REG_DWORD    0x0
+=>     user_experience_metrics.stability.exited_cleanly    REG_DWORD    0x0
+=>     lastrun    REG_SZ    13443222701535085
+=>     DeviceId    REG_SZ    0018401BB501BF8E
+=>     ApplicationFlags    REG_DWORD    0x1
+=> HKEY_CURRENT_USER\Software\Microsoft\Siuf
+=> HKEY_CURRENT_USER\Software\Microsoft\Siuf\Rules
+=> HKEY_CURRENT_USER\Software\Microsoft\UserData
+=> HKEY_CURRENT_USER\Software\Microsoft\UserData\UninstallTimes
+=>     Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe    REG_BINARY    BA4134FE6599DD01
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\AppHost\IndexedDB\Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe
+=>     PerPackageIndexedDBEnabled    REG_DWORD    0x1
+=>     AppUserModelId    REG_SZ    Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe!App
+=>     AppUserModelId    REG_SZ    Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe!App
+=>     Capabilities    REG_DWORD    0x8
+=>     AppUserModelId    REG_SZ    Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe!App
+=>     AppUserModelId    REG_SZ    Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe!App
+=>     Capabilities    REG_DWORD    0x18
+=>     AppUserModelId    REG_SZ    Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe!App
+=>     AppUserModelId    REG_SZ    Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe!App
+=>     Capabilities    REG_DWORD    0x4
+=>     AppUserModelId    REG_SZ    Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe!App
+=>     Capabilities    REG_DWORD    0x8
+=>     AppUserModelId    REG_SZ    Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe!App
+=>     NCBEnabled    REG_DWORD    0x1
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications\Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\documentsLibrary
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\documentsLibrary\Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe
+=>     Value    REG_SZ    Allow
+=>     LastSetTime    REG_QWORD    0x1dd99660104ff08
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location\NonPackaged
+=>     Value    REG_SZ    Allow
+=>     LastSetTime    REG_QWORD    0x1dd9965f439cb07
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone
+=>     Value    REG_SZ    Deny
+=>     LastSetTime    REG_QWORD    0x1dd9965f4656725
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone\Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe
+=>     Value    REG_SZ    Prompt
+=>     LastSetTime    REG_QWORD    0x1dd99660105d88e
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone\NonPackaged
+=>     Value    REG_SZ    Allow
+=>     LastSetTime    REG_QWORD    0x1dd9965f465182e
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\picturesLibrary
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\picturesLibrary\Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe
+=>     Value    REG_SZ    Allow
+=>     LastSetTime    REG_QWORD    0x1dd99660104ff08
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userAccountInformation
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userAccountInformation\Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe
+=>     Value    REG_SZ    Prompt
+=>     LastSetTime    REG_QWORD    0x1dd996601054dc2
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\webcam
+=>     Value    REG_SZ    Deny
+=>     LastSetTime    REG_QWORD    0x1dd9965f46219f1
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\webcam\Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe
+=>     Value    REG_SZ    Prompt
+=>     LastSetTime    REG_QWORD    0x1dd99660105eb2b
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\webcam\NonPackaged
+=>     Value    REG_SZ    Allow
+=>     LastSetTime    REG_QWORD    0x1dd9965f461cad1
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize
+=>     ZFRqtr.127.0.0.1_/    REG_BINARY    000000000000000001000000C43D0000000080BF000080BF000080BF000080BF000080BF000080BF000080BF000080BF000080BF000080BFFFFFFFFF000000000000000000000000
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\VirtualDesktops\Desktops
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\VirtualDesktops\Desktops\{7702B6C7-F9B7-4F12-8EEB-5DDEA0DD1211}
+=>     BackgroundHistoryPath1    REG_SZ    C:\Program Files\YurumiOS\wallpaper.jpg
+=>     VirtualDesktop    REG_BINARY    1000000030304456C7B60277B7F9124F8EEB5DDEA0DD1211
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Feeds
+=>     LastContextDate    REG_SZ    2026-12-31T20:32:07Z
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\PushNotifications\Backup\Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe!App
+=>     Setting    REG_SZ    c:tile,s:lock:toast,s:tile,s:banner,s:toast,s:badge,s:audio,s:voip,s:listenerEnabled,c:cloud,c:toast,c:internet,c:badge,c:ringing,c:tickle
+=>     appType    REG_SZ    app:immersive
+=> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run
+=>     InstalledPackagedAppsRevision    REG_SZ    {805AF08C-4DAE-4239-A775-4D7F00C82C48}
+=>     InstalledWin32AppsRevision    REG_SZ    {B655A7F3-C9CD-486D-B0DE-0A13508B1942}
+BACKUP left=False
+OSEXIT 1
