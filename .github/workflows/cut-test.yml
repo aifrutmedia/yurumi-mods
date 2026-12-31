@@ -1,0 +1,37 @@
+name: Yurumi Cut test
+on:
+  push:
+    branches: [cut-test]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: |
+          $f = (Resolve-Path Yurumi-Cut-Windows.exe).Path
+          (Get-Item $f).VersionInfo | Format-List FileDescription, FileVersion, ProductName
+          Add-Type -AssemblyName System.Drawing, System.Windows.Forms
+          $i = [System.Drawing.Icon]::ExtractAssociatedIcon($f); $i.ToBitmap().Save("$pwd\icon.png")
+          $p = Start-Process $f -PassThru
+          Start-Sleep 25
+          "alive $(-not $p.HasExited)"
+          "ping " + (Invoke-WebRequest http://127.0.0.1:47321/ping).Content
+          Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'YurumiCut' -and $_.CommandLine -notmatch '--type=' } | ForEach-Object { $_.CommandLine }
+          Get-Process | Where-Object MainWindowTitle | ForEach-Object { "window: $($_.ProcessName) | $($_.MainWindowTitle)" }
+          $b = [System.Windows.Forms.SystemInformation]::VirtualScreen; $m = New-Object System.Drawing.Bitmap $b.Width, $b.Height; $g = [System.Drawing.Graphics]::FromImage($m); $g.CopyFromScreen(0, 0, 0, 0, $m.Size); $m.Save("$pwd\one.png")
+          Start-Process $f; Start-Sleep 6
+          "processes " + @(Get-Process Yurumi-Cut-Windows).Count
+          Get-Process chrome, msedge -ErrorAction SilentlyContinue | Where-Object MainWindowTitle | ForEach-Object { $_.CloseMainWindow() | Out-Null }
+          Start-Sleep 5
+          Get-Process chrome, msedge -ErrorAction SilentlyContinue | Where-Object MainWindowTitle | ForEach-Object { $_.CloseMainWindow() | Out-Null }
+          Start-Sleep 30
+          "closed itself " + $p.HasExited
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots
+          path: "*.png"
