@@ -25,16 +25,20 @@ jobs:
           codesign --verify --deep --strict -vv "$A" 2>&1 | while read l; do say "sign: $l"; done
           codesign -dv "$A" 2>&1 | grep -E "Identifier|flags|Sealed" | while read l; do say "$l"; done
           sips -g pixelWidth "$A/Contents/Resources/icon.icns" | tail -1
-          open "$A"; sleep 30
-          say "ping $(curl -s http://127.0.0.1:47321/ping)"
-          say "open: links $(lsof -nP -iTCP:47321 -sTCP:ESTABLISHED | grep -c '>127.0.0.1:47321')"
-          close() { osascript -e 'tell application "System Events" to keystroke "w" using command down' 2>/dev/null; sleep 2; pkill -f 'Google Chrome Helper.*type=renderer'; }
-          pgrep -fl 'Contents/MacOS/Google Chrome .*YurumiCut' | cut -c1-120
-          close; sleep 20
-          say "after close: server $(pgrep -x YurumiCut | wc -l) chrome $(pgrep -f 'user-data-dir.*YurumiCut' | wc -l)"
-          pkill -x YurumiCut; pkill -f YurumiCut; sleep 3
-          YURUMI_CUT_DEBUG=1 "$A/Contents/MacOS/YurumiCut" 2> log.txt & sleep 40
-          say "requests $(sort log.txt | uniq -c | tr -s ' \n' ' ')"
+          B="$A/Contents/MacOS/YurumiCut"
+          up() { for i in $(seq 1 $1); do n=$(lsof -nP -iTCP:47321 -sTCP:ESTABLISHED | grep -c '>127.0.0.1:47321'); [ "$n" -gt 0 ] && { echo "linked after ${i}x2s"; return; }; sleep 2; done; echo "never linked"; }
+          open "$A"; sleep 1
+          say "first: $(up 60)"
+          P=$(pgrep -f 'MacOS/Google Chrome .*YurumiCut' | head -1); say "helpers $(pgrep -f 'Google Chrome Helper' | wc -l)"
+          sample $P 2 2>/dev/null | grep -A45 'Call graph' | cut -c1-170 | sed 's/^/STK /'
+          osascript -e 'tell application "System Events" to get name of every process whose background only is false' 2>&1 | sed 's/^/STK apps /'
+          say "server $(pgrep -x YurumiCut | wc -l)"
+          pkill -x YurumiCut; pkill -f 'Google Chrome'; sleep 4
+          open "$A"; sleep 1; say "second: $(up 25)"
+          pkill -f 'Google Chrome'; sleep 12; say "after chrome closed: server $(pgrep -x YurumiCut | wc -l)"
+          pkill -x YurumiCut; sleep 1
+          "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --user-data-dir=/tmp/pr --no-first-run --use-mock-keychain --app=https://example.com >/tmp/o.txt 2>&1 & sleep 20
+          say "direct mock keychain helpers $(pgrep -f 'Google Chrome Helper' | wc -l)"; head -5 /tmp/o.txt | cut -c1-200 | sed 's/^/STK /'
           exit 0
   linux:
     runs-on: ubuntu-latest
