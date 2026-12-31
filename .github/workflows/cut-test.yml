@@ -12,13 +12,19 @@ jobs:
       - uses: actions/checkout@v4
       - shell: pwsh
         run: |
-          $f = (Resolve-Path Yurumi-Cut-Windows.exe).Path
+          (Invoke-WebRequest https://yurumi.pages.dev/cut.json).Content
+          New-Item -ItemType Directory site | Out-Null
+          $w = Invoke-WebRequest https://yurumi.pages.dev/files/Yurumi-Cut-Windows.exe -OutFile site\Yurumi-Cut-Windows.exe -PassThru
+          "type $($w.StatusCode) $($w.Headers['Content-Type'])"
+          "same file " + ((Get-FileHash site\Yurumi-Cut-Windows.exe).Hash -eq (Get-FileHash Yurumi-Cut-Windows.exe).Hash)
+          $f = (Resolve-Path site\Yurumi-Cut-Windows.exe).Path
           (Get-Item $f).VersionInfo | Format-List FileDescription, FileVersion, ProductName
           Add-Type -AssemblyName System.Drawing, System.Windows.Forms
           $i = [System.Drawing.Icon]::ExtractAssociatedIcon($f); $i.ToBitmap().Save("$pwd\icon.png")
           $p = Start-Process $f -PassThru
           Start-Sleep 25
           "alive $(-not $p.HasExited)"
+          "update " + (Invoke-WebRequest http://127.0.0.1:47321/update).Content
           "ping " + (Invoke-WebRequest http://127.0.0.1:47321/ping).Content
           Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'YurumiCut' -and $_.CommandLine -notmatch '--type=' } | ForEach-Object { $_.CommandLine }
           Get-Process | Where-Object MainWindowTitle | ForEach-Object { "window: $($_.ProcessName) | $($_.MainWindowTitle)" }
