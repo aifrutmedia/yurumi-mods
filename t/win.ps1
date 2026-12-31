@@ -25,4 +25,4 @@ Start-Process $exe; Start-Sleep 3; say "second start: $((Get-Process 'Yurumi Cut
 say "log: $(Get-Content "$d\log.txt" -Raw)"
 Start-Process $exe; node t\cdp.js again 9333 short; shot 'again'
 Start-Process t\new.exe -ArgumentList '--install'; Start-Sleep 14; say "reinstall over open: $((Get-Process 'Yurumi Cut' -EA 0).Count) process, $(procs)"
-exit 0
+& .\t\upd.ps1
