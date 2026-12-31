@@ -27,34 +27,14 @@ jobs:
           sips -g pixelWidth "$A/Contents/Resources/icon.icns" | tail -1
           B="$A/Contents/MacOS/YurumiCut"
           up() { for i in $(seq 1 $1); do n=$(lsof -nP -iTCP:47321 -sTCP:ESTABLISHED | grep -c '>127.0.0.1:47321'); [ "$n" -gt 0 ] && { echo "linked after ${i}x2s"; return; }; sleep 2; done; echo "never linked"; }
-          open "$A"; sleep 1
-          say "first: $(up 60)"
-          P=$(pgrep -f 'MacOS/Google Chrome .*YurumiCut' | head -1); say "helpers $(pgrep -f 'Google Chrome Helper' | wc -l)"
-          sample $P 2 2>/dev/null | grep -A45 'Call graph' | cut -c1-170 | sed 's/^/STK /'
-          osascript -e 'tell application "System Events" to get name of every process whose background only is false' 2>&1 | sed 's/^/STK apps /'
-          say "server $(pgrep -x YurumiCut | wc -l)"
-          pkill -x YurumiCut; pkill -f 'Google Chrome'; sleep 4
-          open "$A"; sleep 1; say "second: $(up 25)"
-          pkill -f 'Google Chrome'; sleep 12; say "after chrome closed: server $(pgrep -x YurumiCut | wc -l)"
-          pkill -x YurumiCut; sleep 1
-          "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --user-data-dir=/tmp/pr --no-first-run --use-mock-keychain --app=https://example.com >/tmp/o.txt 2>&1 & sleep 20
-          say "direct mock keychain helpers $(pgrep -f 'Google Chrome Helper' | wc -l)"; head -5 /tmp/o.txt | cut -c1-200 | sed 's/^/STK /'
-          exit 0
-  linux:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          set +e
-          say() { echo "RES Linux $*"; }
-          mkdir x && tar xzf t/Yurumi-Cut-Linux.tar.gz -C x && ls -l "x/Yurumi Cut"
-          "x/Yurumi Cut/install.sh"; desktop-file-validate ~/.local/share/applications/yurumi-cut.desktop 2>&1 | head -3 || true
-          grep Exec ~/.local/share/applications/yurumi-cut.desktop
-          Xvfb :9 -screen 0 1440x900x24 & sleep 2; export DISPLAY=:9
-          YURUMI_CUT_DEBUG=1 ~/.local/share/yurumi-cut/app/yurumi-cut 2> log.txt & P=$!; sleep 30
-          say "ping $(curl -s http://127.0.0.1:47321/ping)"
-          say "page connections $(ss -tnH state established dport = :47321 | wc -l)"
+          sudo xattr -dr com.apple.quarantine "/Applications/Google Chrome.app"
+          open "$A"; sleep 1; say "open: $(up 45)"; sleep 10
+          say "helpers $(pgrep -f 'Google Chrome Helper.*YurumiCut' | wc -l) server $(pgrep -x YurumiCut | wc -l)"
+          pkill -f 'type=renderer.*YurumiCut'; pkill -f 'MacOS/Google Chrome .*YurumiCut'; sleep 14
+          say "chrome quit: server $(pgrep -x YurumiCut | wc -l)"
+          YURUMI_CUT_DEBUG=1 "$B" 2> log.txt & sleep 25
           say "requests $(sort log.txt | uniq -c | tr -s ' \n' ' ')"
-          pkill -f 'user-data-dir.*yurumi-cut'; sleep 12
-          kill -0 $P 2>/dev/null && say "server left 1" || say "server left 0"
+          pkill -f 'type=renderer.*YurumiCut'; sleep 12
+          say "window gone: server $(pgrep -x YurumiCut | wc -l) chrome $(pgrep -f 'user-data-dir.*YurumiCut' | wc -l)"
+          xattr -w com.apple.quarantine "0081;00000000;Chrome;" "$A"; say "gatekeeper: $(spctl -a -vv "$A" 2>&1 | tr '\n' ' ')"
+          exit 0
