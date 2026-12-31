@@ -8,11 +8,10 @@ const mode='key', port='9333', fs = require('fs'), say = (...a) => console.log('
   const until = async (e, s) => { for (let i = 0; i < s * 2; i++) { if (await ev(`return !!(${e})`) === true) return true; await wait(500); } return false; };
   await cmd('Runtime.enable'); await cmd('Page.enable'); const ok = await until('document.body&&document.body.dataset.ready', 90); say(mode, 'ready', ok, t.url);
   if (!ok) { say(await ev('return document.body.innerText.slice(0,300)')); process.exit(1); }
-  setTimeout(() => { say('WATCHDOG'); process.exit(0); }, 100000); await ev(`closeModal();document.querySelector('#start').hidden=true;setWs('studio')`); await wait(800);
-  if (process.argv[2] === 'pick') { ev(`Studio.addScreen('app')`); await wait(6000); process.exit(0); }
+  setTimeout(() => { say('WATCHDOG'); process.exit(0); }, 100000); if (process.argv[2] === 'pick') { await ev(`closeModal();document.querySelector('#start').hidden=true;setWs('studio')`); await wait(800); }
+  if (process.argv[2] === 'pick') { ev(`Studio.addScreen('model')`); await wait(5000); process.exit(0); }
   const race = e => Promise.race([ev(e), wait(20000).then(() => 'TIMEOUT')]), st = `return JSON.stringify([...Studio.St.src.values()].filter(s=>s.kind==='screen').map(s=>[s.name,s.w,s.h]))+' ch '+Studio.St.ch.map(c=>c.name).join()+' '+[...document.querySelectorAll('#toast div')].map(x=>x.textContent).join(' / ')`;
-  say('app', await race(`await Studio.addScreen('app');` + st)); if (await ev('return Studio.St.src.size') < 5) say('app2', await race(`await Studio.addScreen('app');` + st));
-  say('model', await race(`await Studio.addScreen('model');` + st)); await wait(1500);
+  say('model', await race(`` + st)); await wait(1500);
   say('item', await ev(`return JSON.stringify(Studio.St.scenes[0].items.find(i=>i.model))`));
   const px = `const it=Studio.St.scenes[0].items.find(i=>i.model),c=document.querySelector('#scv'),f=(u,v)=>[...c.getContext('2d').getImageData((it.x+it.w*u)*c.width,(it.y+it.h*v)*c.height,1,1).data].slice(0,3).join();return ['corner',f(.04,.06),'right',f(.97,.5),'body',f(.5,.6)].join(' ')`;
   await ev(`Studio.St.scenes[0].items=Studio.St.scenes[0].items.filter(i=>i.model);const g=GEN.length;0`); await wait(700); say('px alone', await ev(px));
