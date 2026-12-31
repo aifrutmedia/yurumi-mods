@@ -17,6 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
+          set +e
           say() { echo "RES ${{ matrix.f }} $*"; }
           say "$(sw_vers -productVersion) $(uname -m)"
           mkdir x && ditto -xk t/Yurumi-Cut-macOS-${{ matrix.f }}.zip x && cp -R "x/Yurumi Cut.app" /Applications/
@@ -24,13 +25,16 @@ jobs:
           codesign --verify --deep --strict -vv "$A" 2>&1 | while read l; do say "sign: $l"; done
           codesign -dv "$A" 2>&1 | grep -E "Identifier|flags|Sealed" | while read l; do say "$l"; done
           sips -g pixelWidth "$A/Contents/Resources/icon.icns" | tail -1
-          open "$A"; sleep 35
+          open "$A"; sleep 30
           say "ping $(curl -s http://127.0.0.1:47321/ping)"
-          say "page connections $(lsof -nP -iTCP:47321 -sTCP:ESTABLISHED | grep -vc YurumiCut)"
-          say "chrome $(pgrep -f 'Google Chrome.*user-data-dir.*YurumiCut' | wc -l)"
-          pkill -f 'type=renderer.*YurumiCut' ; osascript -e 'tell application "Google Chrome" to close windows' >/dev/null 2>&1 & sleep 5
-          pkill -f 'Google Chrome Helper.*YurumiCut' || true; sleep 25
-          say "server left $(pgrep -x YurumiCut | wc -l) chrome left $(pgrep -f 'user-data-dir.*YurumiCut' | wc -l)"
+          say "open: links $(lsof -nP -iTCP:47321 -sTCP:ESTABLISHED | grep -c '>127.0.0.1:47321')"
+          close() { osascript -e 'tell application "System Events" to keystroke "w" using command down' 2>/dev/null; sleep 2; pkill -f 'Google Chrome Helper.*type=renderer'; }
+          pgrep -fl 'Contents/MacOS/Google Chrome .*YurumiCut' | cut -c1-120
+          close; sleep 20
+          say "after close: server $(pgrep -x YurumiCut | wc -l) chrome $(pgrep -f 'user-data-dir.*YurumiCut' | wc -l)"
+          pkill -x YurumiCut; pkill -f YurumiCut; sleep 3
+          YURUMI_CUT_DEBUG=1 "$A/Contents/MacOS/YurumiCut" 2> log.txt & sleep 40
+          say "requests $(sort log.txt | uniq -c | tr -s ' \n' ' ')"
           exit 0
   linux:
     runs-on: ubuntu-latest
@@ -38,14 +42,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
+          set +e
           say() { echo "RES Linux $*"; }
           mkdir x && tar xzf t/Yurumi-Cut-Linux.tar.gz -C x && ls -l "x/Yurumi Cut"
           "x/Yurumi Cut/install.sh"; desktop-file-validate ~/.local/share/applications/yurumi-cut.desktop 2>&1 | head -3 || true
           grep Exec ~/.local/share/applications/yurumi-cut.desktop
           Xvfb :9 -screen 0 1440x900x24 & sleep 2; export DISPLAY=:9
-          ~/.local/share/yurumi-cut/app/yurumi-cut & P=$!; sleep 25
+          YURUMI_CUT_DEBUG=1 ~/.local/share/yurumi-cut/app/yurumi-cut 2> log.txt & P=$!; sleep 30
           say "ping $(curl -s http://127.0.0.1:47321/ping)"
           say "page connections $(ss -tnH state established dport = :47321 | wc -l)"
-          say "chrome $(pgrep -f 'user-data-dir.*yurumi-cut' | wc -l)"
+          say "requests $(sort log.txt | uniq -c | tr -s ' \n' ' ')"
           pkill -f 'user-data-dir.*yurumi-cut'; sleep 12
           kill -0 $P 2>/dev/null && say "server left 1" || say "server left 0"
