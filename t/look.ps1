@@ -10,7 +10,7 @@ Start-Process notepad; Start-Process node -ArgumentList 't\srv.js' -WindowStyle 
 $env:YURUMI_CUT_DEBUG='1'; $env:YURUMI_CUT_ARGS='--remote-debugging-port=9333 --remote-allow-origins=* --enable-unsafe-swiftshader'
 Start-Process t\new.exe -ArgumentList '--install'; Start-Sleep 12
 node t\nat.js
-Add-Type 'using System;using System.Runtime.InteropServices;public class W{[DllImport("user32.dll",CharSet=CharSet.Unicode)]public static extern IntPtr FindWindowW(string c,string t);[DllImport("user32.dll")]public static extern bool PostMessageW(IntPtr h,uint m,IntPtr a,IntPtr b);}'; [W]::PostMessageW([W]::FindWindowW('YurumiCutWindow',$null),16,[IntPtr]::Zero,[IntPtr]::Zero) | Out-Null; Start-Sleep 2; .\t\shot.ps1 closing; Start-Sleep 9
+Add-Type 'using System;using System.Runtime.InteropServices;public class W{[DllImport("user32.dll",CharSet=CharSet.Unicode)]public static extern IntPtr FindWindowW(string c,string t);[DllImport("user32.dll")]public static extern bool PostMessageW(IntPtr h,uint m,IntPtr a,IntPtr b);}'; [W]::PostMessageW([W]::FindWindowW('YurumiCutWindow',[NullString]::Value),16,[IntPtr]::Zero,[IntPtr]::Zero) | Out-Null; Start-Sleep 2; .\t\shot.ps1 closing; Start-Sleep 9
 Get-Content "$env:LOCALAPPDATA\YurumiCut\log.txt" | % { Write-Host "RES log $_" }
 Write-Host "RES left $((Get-Process 'Yurumi Cut' -ErrorAction SilentlyContinue | Measure-Object).Count)"
 Start-Process "$env:LOCALAPPDATA\Programs\Yurumi Cut\Yurumi Cut.exe"; Start-Sleep 9; node t\nat.js again
