@@ -1,7 +1,22 @@
 name: Yurumi Cut test
-on: workflow_dispatch
+on:
+  push:
+    branches: [cut-test]
+permissions:
+  contents: read
 jobs:
-  none:
-    runs-on: ubuntu-latest
+  live:
+    runs-on: windows-latest
+    timeout-minutes: 10
     steps:
-      - run: echo
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: |
+          function ver(){ try { (Invoke-RestMethod http://127.0.0.1:47321/update).version } catch { 'off' } }
+          foreach ($f in 'Windows.exe','macOS-M1.zip','macOS-Intel.zip','Linux.tar.gz') { curl.exe -sfL "https://yurumi.pages.dev/files/Yurumi-Cut-$f" -o "d-$f"; "RES $f " + (Get-FileHash "d-$f").Hash.Substring(0,32).ToLower() }
+          $exe="$env:LOCALAPPDATA\Programs\Yurumi Cut\Yurumi Cut.exe"
+          Start-Process t\next.exe -ArgumentList '--install'; Start-Sleep 12; "RES before $(ver)"; Start-Sleep 30
+          "RES downloaded $((Get-FileHash $exe).Hash.Substring(0,32).ToLower()) log $(Get-Content "$env:LOCALAPPDATA\YurumiCut\log.txt" -Raw)"
+          (Get-Process 'Yurumi Cut').CloseMainWindow() | Out-Null; Start-Sleep 9; Start-Process $exe; Start-Sleep 12; "RES after $(ver)"
+          curl.exe -sf https://yurumi.pages.dev/img/os.webp -o os.webp; $s=[Convert]::ToBase64String([IO.File]::ReadAllBytes("$pwd\os.webp")); for($k=0;$k -lt $s.Length;$k+=4000){ Write-Host ("IMG os "+$s.Substring($k,[Math]::Min(4000,$s.Length-$k))) }
+          exit 0
