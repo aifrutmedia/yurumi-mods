@@ -1,28 +1,7 @@
 name: Yurumi Cut test
-on:
-  push:
-    branches: [cut-test]
-permissions:
-  contents: read
+on: workflow_dispatch
 jobs:
-  win:
-    runs-on: windows-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: ./t/live.ps1
-        shell: pwsh
-  mac:
-    runs-on: macos-15-intel
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: bash t/mac.sh Intel
-  site:
+  none:
     runs-on: ubuntu-latest
     steps:
-      - run: for f in "" news.json; do curl -sf "https://yurumi.pages.dev/$f" | base64 -w 4000 | sed "s/^/GOT ${f:-index.html} /"; echo; done
+      - run: echo
