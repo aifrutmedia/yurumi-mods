@@ -12,6 +12,8 @@ $env:YURUMI_CUT_DEBUG='1'; $env:YURUMI_CUT_ARGS='--remote-debugging-port=9333 --
 Start-Process t\new.exe -ArgumentList '--install'
 node t\cdp.js run 9333
 shot 'edit'
+Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'" | select -First 1 | %{ say "cmd $($_.CommandLine)" }
+say "ports $((Get-NetTCPConnection -State Listen | ?{$_.LocalPort -in 9333,9222,47321} | %{"$($_.LocalAddress):$($_.LocalPort)"}) -join ' ')"
 say "procs $(procs)"
 Get-Process | ?{$_.MainWindowTitle} | %{ say "window '$($_.MainWindowTitle)' of $($_.Name)" }
 say "links $(Test-Path "$([Environment]::GetFolderPath('Desktop'))\Yurumi Cut.lnk") $(Test-Path "$([Environment]::GetFolderPath('Programs'))\Yurumi Cut.lnk") reg $((Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\YurumiCut).DisplayVersion)"
