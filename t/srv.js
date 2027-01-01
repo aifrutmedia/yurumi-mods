@@ -1,1 +1,1 @@
-require('http').createServer((q,r)=>{r.setHeader('content-type','text/html; charset=utf-8');r.end(require('fs').readFileSync(__dirname+'/page.html'))}).listen(8123,'127.0.0.1')
+require('http').createServer((q,r)=>{r.setHeader('content-type','text/html; charset=utf-8');r.end(require('fs').readFileSync(__dirname+'/anim.html'))}).listen(8123,'127.0.0.1')
