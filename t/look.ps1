@@ -4,6 +4,6 @@ Start-Process msedge -ArgumentList '--app=http://127.0.0.1:8123/','--user-data-d
 $env:YURUMI_CUT_DEBUG='1'; $env:YURUMI_CUT_ARGS='--remote-debugging-port=9333 --remote-allow-origins=* --enable-unsafe-swiftshader'
 Start-Process t\new.exe -ArgumentList '--install'; Start-Sleep 12
 node t\awake.js
-node t\cdp.js run 9333 full
+
 Get-Content "$env:LOCALAPPDATA\YurumiCut\log.txt" -ErrorAction SilentlyContinue | % { Write-Host "RES log $_" }
 exit 0
