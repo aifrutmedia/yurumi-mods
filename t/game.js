@@ -1,0 +1,18 @@
+const mode='nat', port='9333', fs = require('fs'), say = (...a) => console.log('RES', process.platform, ...a), wait = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  let t; for (let i = 0; i < 40 && !t; i++) { try { t = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(x => x.type === 'page' && x.url.includes('47321')); } catch {} if (!t) await wait(1000); }
+  if (!t) { try { say(mode, 'targets', JSON.stringify((await (await fetch(`http://127.0.0.1:${port}/json`)).json()).map(x => [x.type, x.url]))); } catch (e) { say(mode, 'no port', String(e.cause || e)); } say(mode, 'NO PAGE'); process.exit(1); }
+  const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise((r, x) => { ws.onopen = r; ws.onerror = x; }); let id = 0; const q = new Map(); ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id) { q.get(d.id)?.(d); q.delete(d.id); } else if (d.method === 'Runtime.exceptionThrown') say('EXC', d.params.exceptionDetails.exception?.description?.slice(0, 200)); else if (/download/i.test(d.method)) say('DOWNLOAD', d.method); };
+  const cmd = (method, params = {}) => new Promise(r => { const i = ++id; q.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
+  const ev = async e => { const r = await cmd('Runtime.evaluate', { expression: `(async()=>{${e}})()`, awaitPromise: true, returnByValue: true, userGesture: true }); return r.result?.exceptionDetails ? 'ERR ' + (r.result.exceptionDetails.exception?.description || '').slice(0, 200) : r.result?.result?.value; };
+  const until = async (e, s) => { for (let i = 0; i < s * 2; i++) { if (await ev(`return !!(${e})`) === true) return true; await wait(500); } return false; };
+  await cmd('Runtime.enable'); await cmd('Page.enable'); const ok = await until('document.body&&document.body.dataset.ready', 90); say(mode, 'ready', ok, t.url);
+  if (!ok) { say(await ev('return document.body.innerText.slice(0,300)')); process.exit(1); }
+  setTimeout(() => { say('WATCHDOG'); process.exit(0); }, 110000); const ps = c => new Promise(r => require('child_process').execFile('powershell', ['-NoProfile', '-File', 't\\shot.ps1', c], { maxBuffer: 1e8 }, (e, o) => { process.stdout.write(o); r(); }));
+  const state = () => ev(`return JSON.stringify([...Studio.St.src.values()].filter(s=>['nat','web'].includes(s.kind)).map(s=>[s.name,s.app||'',s.w,s.h,s.dead?'DEAD':'ok',s.nb?Atomics.load(s.nb.head,0):-1]))+' ch '+Studio.St.ch.map(c=>c.name+':'+(c.nb?Atomics.load(c.nb.head,0):'')).join()+' '+[...document.querySelectorAll('#toast div')].map(x=>x.textContent).join(' / ')`);
+  await ev(`closeModal();document.querySelector('#start').hidden=true;setWs('studio')`); await wait(900);
+  say('list', await ev(`const l=await (await fetch('/native/list')).json();return JSON.stringify(l)`));
+  await ev(`document.querySelector('#sGame').click()`); await wait(6000); const st = `return JSON.stringify([...Studio.St.src.values()].filter(s=>s.kind==='nat').map(s=>[s.name,s.app,s.w,s.h,s.dead?'DEAD':'ok',s.nb?.head[0]]))+' dialog '+!document.querySelector('#modal').hidden+' '+[...document.querySelectorAll('#toast div')].map(x=>x.textContent).join()`; say('game', await ev(st)); await ps('before');
+  await new Promise(r => require('child_process').execFile('taskkill', ['/F', '/IM', 'powershell.exe'], () => r())); await wait(3000); await ev(`document.querySelector('#sGame').click()`); await wait(3000); say('no game', await ev(st)); await ps('awake'); await ev(`closeModal();setWs('edit');0`); await wait(1500); await ps('back');
+  process.exit(0);
+})().catch(e => { say('FAIL', e.message || e); process.exit(1); });
