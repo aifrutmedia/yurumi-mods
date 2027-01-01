@@ -97,7 +97,7 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
   <div class="wrap">
     <div>
     <h1>Yuru<span>mi</span></h1>
-    <p>Запись и монтаж видео, лаунчер, браузер, эмулятор и комьюнити. Всё в одном месте.</p>
+    <p>Запись, монтаж и нарезка видео, лаунчер, браузер, эмулятор и комьюнити. Всё в одном месте.</p>
     <div class="btns">
       <a class="btn main" href="#projects">Скачать проекты</a>
       <a class="btn ghost" href="https://discord.gg/MbtQrDw8qd" target="_blank" rel="noopener">Зайти в Discord</a>
@@ -106,6 +106,7 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
     <div class="slider" aria-label="Проекты Yurumi">
       <div class="track" id="track">
         <a class="slide" href="#p-cut"><img class="bg" src="img/cut.webp" alt="" aria-hidden="true"><img class="fg" src="img/cut.webp" alt="Yurumi Cut: запись, эфир и монтаж в одной программе"></a>
+        <a class="slide" href="#p-clips"><img class="bg" src="img/clips.webp" alt="" aria-hidden="true"><img class="fg" src="img/clips.webp" alt="Yurumi Clips: нарезает стрим и сам выкладывает ролики"></a>
         <a class="slide" href="#p-emulator"><img class="bg" src="img/emulator.svg" alt="" aria-hidden="true"><img class="fg" src="img/emulator.svg" alt="Yurumi Emulator — Android-игры на ПК"></a>
         <a class="slide" href="#p-os"><img class="bg" src="img/os.webp" alt="" aria-hidden="true"><img class="fg" src="img/os.webp" alt="Yurumi OS — свой рабочий стол в японском стиле"></a>
         <a class="slide" href="#p-vizual"><img class="bg" src="img/vizual.webp" alt="" aria-hidden="true"><img class="fg" src="img/vizual.webp" alt="Yurumi Vizual — японский лаунчер Minecraft"></a>
@@ -114,7 +115,7 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
       </div>
       <div class="sctl">
         <button type="button" id="prev" aria-label="Предыдущий баннер">‹</button>
-        <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <button type="button" id="next" aria-label="Следующий баннер">›</button>
       </div>
     </div>
@@ -346,6 +347,28 @@ footer .fav{width:40px;height:40px;border-radius:11px;display:block}
       </div>
       <p>Готовые ролики и записи лежат в папке «Видео», «Yurumi Cut».</p>
       <p class="small">Если в записи вместо игры чёрный экран, поставь в игре режим «Окно без рамки». На Linux эфир пока идёт только на Twitch. Нашёл баг — пиши в наш Discord.</p>`,
+    clips: `
+      <p class="lead"><b>Провёл стрим, а ролики делаются сами.</b> Программа находит яркие моменты, собирает из них вертикальные клипы и выкладывает в TikTok и YouTube Shorts. Подойдёт любому стримеру с Twitch.</p>
+      <h4>Что умеет</h4>
+      <ul class="feat">
+        <li><span>✂</span><div><b>Режет сама:</b> ищет, где ты кричишь, смеёшься или резко становится громко. Ролики по 20–60 секунд, до 20 со стрима</div></li>
+        <li><span>⚡</span><div><b>Твой баннер Twitch:</b> впиши канал, и в роликах появится твой адрес. Надпись и цвет меняются, можно поставить свою картинку</div></li>
+        <li><span>✍</span><div><b>Тексты от ИИ:</b> название, описание, 5 хештегов и комментарий на русском, украинском или английском</div></li>
+        <li><span>📅</span><div><b>По одному ролику в день</b> в удобное время. Когда ролики уже в расписании, компьютер можно выключать</div></li>
+        <li><span>👀</span><div>Проверяешь и правишь сам или включаешь полный автомат</div></li>
+        <li><span>🔌</span><div>Пропал свет или интернет? Программа продолжит после запуска</div></li>
+      </ul>
+      <h4>Как настроить, один раз</h4>
+      <div class="os">
+        <div><b>1. Включи записи на Twitch</b>В <a href="https://dashboard.twitch.tv/settings/stream" target="_blank" rel="noopener">настройках трансляции</a> включи «Сохранять прошедшие трансляции» и «Всегда публиковать VOD».</div>
+        <div><b>2. Скачай и открой программу</b>Запусти <code>.exe</code>. Если появится «Windows защитила ваш компьютер», нажми <b>Подробнее → Выполнить в любом случае</b>: у программы нет платной подписи. В первый раз она несколько минут скачивает нужное.</div>
+        <div><b>3. Впиши канал</b>Только имя из адреса twitch.tv. Пароль от Twitch не нужен.</div>
+        <div><b>4. Вставь ключ Gemini</b>Он пишет тексты. Открой <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>, нажми <b>Create API key</b> и скопируй. Оплату не включай.</div>
+        <div><b>5. Вставь ключ Zernio</b>Он выкладывает ролики. Зарегистрируйся на <a href="https://zernio.com/signup" target="_blank" rel="noopener">zernio.com</a>, подключи TikTok и YouTube, затем в разделе <b>API Keys</b> создай ключ с правами <b>Read and write</b>.</div>
+      </div>
+      <h4>Как пользоваться</h4>
+      <div class="os"><div><b>Дальше почти всё само</b>Пока программа открыта, она сама берёт новые записи с твоего канала. Посмотри клипы и нажми <b>Поставить всё в расписание</b>. Не хочешь проверять, включи в настройках «Публиковать клипы без моей проверки».</div></div>
+      <p class="small">Ключи хранятся только на твоём компьютере, никому их не показывай. Gemini и Zernio это чужие сервисы: бесплатно у Zernio два аккаунта, у Gemini есть дневной лимит, условия могут поменяться. Звук моментов отправляется в Gemini. Комментарий в TikTok вставляешь сам. Не используй на стриме чужую музыку: ролик могут заглушить. Yurumi Clips не связана с Twitch, TikTok, YouTube и Google.</p>`,
     rumi: `
       <p class="lead"><b>Наша соцсеть в японском стиле.</b> Лента без рекламы, личные сообщения, группы и друзья.</p>
       <h4>Что внутри</h4>
@@ -536,8 +559,9 @@ footer .fav{width:40px;height:40px;border-radius:11px;display:block}
 
   const projects = [
     { id: "cut", name: "Yurumi Cut", k: "切", c: "#e23b30", feed: "cut.json", files: { win: "files/Yurumi-Cut-Windows.exe", macarm: "files/Yurumi-Cut-macOS-M1.zip", mac: "files/Yurumi-Cut-macOS-Intel.zip", linux: "files/Yurumi-Cut-Linux.tar.gz" }, img: "img/cut.webp", os: ["win", "mac", "linux"], text: "Запись до 4K, эфир сразу на Twitch, YouTube и Kick, монтаж. Всё в одной программе. Эффекты, переходы, титры и уроки для новичков.", tags: ["Монтаж", "Запись", "Слабые ПК"] },
+    { id: "clips", name: "Yurumi Clips", k: "斬", c: "#a45cff", feed: "clips.json", files: { win: "files/Yurumi-Clips-Windows.exe" }, img: "img/clips.webp", os: ["win"], text: "Сама нарезает стрим с Twitch на вертикальные ролики, пишет к ним тексты и выкладывает в TikTok и YouTube Shorts.", tags: ["Стримерам", "Shorts", "TikTok"] },
     { id: "emulator", name: "Yurumi Emulator", k: "遊", c: "#e8213f", img: "img/emulator.svg", soon: "В разработке", text: "Android-игры на компьютере. Play Маркет, установка APK, клавиши поверх игры и пресеты для слабых ПК.", tags: ["Android", "Windows", "Слабые ПК"] },
-    { id: "os", name: "Yurumi OS", k: "夜", c: "#ff4a4d", feed: "os.json", files: { win: "https://github.com/aifrutmedia/yurumi-mods/releases/download/os-1.0-beta1/Yurumi-OS-Windows.exe" }, img: "img/os.webp", os: ["win"], text: "Тестовая версия. Свой рабочий стол и чистка Windows 11 от лишнего одной кнопкой. Ставится поверх обычной Windows, файлы и игры остаются.", tags: ["Бета", "Windows 11", "Оптимизация"] },
+    { id: "os", name: "Yurumi OS", k: "夜", c: "#ff4a4d", feed: "os.json", files: { win: "https://github.com/aifrutmedia/yurumi-mods/releases/download/os-1.0-beta2/Yurumi-OS-Windows.exe" }, img: "img/os.webp", os: ["win"], text: "Тестовая версия. Свой рабочий стол и чистка Windows 11 от лишнего одной кнопкой. Ставится поверх обычной Windows, файлы и игры остаются.", tags: ["Бета", "Windows 11", "Оптимизация"] },
     { id: "vizual", name: "Yurumi Vizual", k: "剣", c: "#e8213f", repo: "yurumi-vizual-releases", img: "img/vizual.webp", os: ["win", "mac", "linux"], text: "Лаунчер Minecraft со сборками, контентом с Modrinth и CurseForge и PvP-визуалами Yurumi.", tags: ["Minecraft", "PvP-визуалы"] },
     { id: "browser", name: "Yurumi Browser", k: "桜", c: "#e8213f", repo: "yurumi-browser-releases", img: "img/browser.webp", os: ["win", "mac", "linux"], text: "Свой браузер с красной темой и конструктором тем: фото, гифки и видео на фоне.", tags: ["Браузер", "Темы"] },
     { id: "clicker", name: "Yurumi Авто кликер", k: "押", c: "#ff8a3d", feed: "clicker.json", files: { win: "files/Yurumi-Auto-Clicker-Windows.exe", macarm: "files/Yurumi-Auto-Clicker-macOS.zip", linux: "https://github.com/aifrutmedia/yurumi-autoclicker-releases/releases/download/autoclicker-1.1.1/Yurumi-Auto-Clicker-1.1.1-Linux.tar.gz" }, img: "img/clicker.webp", os: ["win", "mac", "linux"], text: "Автокликер для любых программ на Windows, macOS и Linux. Старт и стоп — F6.", tags: ["Утилита", "F6"] },
