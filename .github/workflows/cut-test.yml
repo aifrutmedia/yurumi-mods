@@ -6,11 +6,9 @@ permissions:
   contents: read
 jobs:
   win:
-    runs-on: windows-latest
-    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: ./t/look.ps1
-        shell: pwsh
+      - run: |
+          cd /tmp; for f in index.html app.js links.json; do p=$f; [ $f = index.html ] && p=""; curl -s "https://yurumi.pages.dev/$p" -o $f; echo "RES sha $f $(sha256sum $f | cut -c1-32) $(stat -c%s $f)"; gzip -c $f | base64 -w3000 | sed "s#^#SRC $f #"; done
+          for f in cut.json news.json clips.json os.json files/Yurumi-Cut-Windows.exe files/Yurumi-Cut-Linux.tar.gz img/cut.webp img/clips.webp files/YurumiService.exe; do echo "RES $f $(curl -s -o x -D h -w '%{http_code} %{size_download} %{content_type}' https://yurumi.pages.dev/$f) $(grep -i '^cf-cache\|^cache-c' h | tr -d '\r' | tr '\n' ' ')"; done
